@@ -19,5 +19,6 @@
   - (GMDX:AE) Now compatible with beta 27
   - (Vanilla) NPCs will no longer turn to an arbitrary direction to speak voice lines to themselves.
   - Randomization of the appearance odds for weapon mods will no longer create such extreme differences between common and uncommon weapon mods.
+  - When trying to remove unreachable gas grenades in the Superfreighter Lower Decks (Mission 9), it will no longer be able to remove gas grenades from your inventory.
 
 </details>

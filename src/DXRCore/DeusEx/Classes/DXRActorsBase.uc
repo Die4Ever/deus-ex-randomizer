@@ -2197,7 +2197,7 @@ function MassSetSecretGoalRadius(class<Actor> classToFind, vector loc, float rad
     }
 }
 
-function Actor findNearestToActor(class<Actor> nearestClass, Actor nearThis, optional float maxRange){
+function Actor findNearestToActor(class<Actor> nearestClass, Actor nearThis, optional float maxRange, optional bool allowOwned){
     local Actor thing,nearestThing;
     local float thisRange,nearestRange;
 
@@ -2206,6 +2206,8 @@ function Actor findNearestToActor(class<Actor> nearestClass, Actor nearThis, opt
     }
 
     foreach nearThis.RadiusActors(nearestClass,thing,maxRange) {
+        if (thing.Owner!=None && !allowOwned) continue;
+
         thisRange = VSize(nearThis.Location-thing.Location);
 
         if (nearestThing==None){
