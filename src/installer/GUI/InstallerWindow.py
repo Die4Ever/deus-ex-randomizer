@@ -434,6 +434,8 @@ class InstallerWindow(GUIBase):
             extra += '\nCreated DXRando.exe'
         if flavors.get('Vanilla? Madder.', {}).get('install') and IsWindows():
             extra += '\nCreated VMDRandomizer.exe'
+        if flavors.get('GMDX v9', {}).get('install') and IsWindows():
+            extra += '\nCreated GMDXv9Randomizer.exe'
         if flavors.get('GMDX AE', {}).get('install') and flavors.get('GMDX AE', {}).get('GMDXAERandomizer.exe',True):
             extra += '\nCreated GMDXAERandomizer.exe'
         if extra:

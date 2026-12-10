@@ -93,7 +93,7 @@ def Install(exe:Path, flavors:dict, globalsettings:dict) -> dict:
         if 'Vanilla? Madder.'==f:
             ret = InstallVMD(system, settings, globalsettings)
         if 'GMDX v9'==f:
-            ret = InstallGMDX(system, settings, 'GMDXv9')
+            ret = InstallGMDXNewExe(system, settings, 'GMDXv9')
         if 'GMDX RSD'==f:
             ret = InstallGMDX(system, settings, 'GMDXvRSD')
         if 'GMDX v10'==f:
@@ -464,6 +464,49 @@ def InstallGMDX(system:Path, settings:dict, exename:str):
         c.WriteFile(confpath)
 
     CopyPackageFiles('GMDX', game, ['GMDXRandomizer.u'])
+
+def InstallGMDXNewExe(system:Path, settings:dict, exename:str):
+
+    if not IsWindows(): #On non-Windows, keep doing the old in-place install method
+        ret = InstallGMDX(system, settings, 'GMDXv9')
+        return
+
+    game = system.parent
+    AskKillGame(system/'GMDX.exe')
+    AskKillGame(system/'GMDXv10.exe')
+    AskKillGame(system/'GMDXv9Randomizer.exe')
+    (changes, additions) = GetConfChanges('GMDX')
+    Mkdir(game/'SaveGMDXRando', exist_ok=True)
+
+    newexename = exename+'Randomizer'
+    #randoexename = exename+'Randomizer.exe'
+    #randoininame = exename+'Randomizer.ini'
+    #randointname = exename+'Randomizer.int'
+
+    # Determine whether we want to launch through the original GMDX_AE.exe or through a new GMDXAERandomizer.exe
+    newexe=False
+    if settings.get('install'): #Always use a separate EXE
+        newexe=True
+        exe_source = GetSourcePath() / '3rdParty' / 'DeusExeModern' / "DeusEx.exe" # Use the latest and greatest DeusExeModern
+        exedest:Path = system / (newexename+'.exe')
+        CopyExeTo(exe_source, exedest)
+
+    origconfpath = game / exename / 'System' / 'gmdx.ini'
+    newconfpath = origconfpath
+    if (newexe): #Make sure the config matches the new exe
+        newconfpath = GetDocumentsDir(system) / 'Deus Ex' / 'System' / (newexename+'.ini')
+    if origconfpath.exists():
+        b = origconfpath.read_bytes()
+        c = Config.Config(b)
+        c.ModifyConfig(changes, additions)
+        c.WriteFile(newconfpath)
+
+    CopyPackageFiles('GMDX', game, ['GMDXRandomizer.u'])
+
+    intfile = GetSourcePath() / 'Configs' / 'DXRando.int'
+    intdest = system / (newexename+'.int')
+    CopyTo(intfile, intdest)
+
 
 def InstallGMDXAE(system:Path, settings:dict, exename:str):
     game = system.parent
