@@ -93,13 +93,13 @@ def Install(exe:Path, flavors:dict, globalsettings:dict) -> dict:
         if 'Vanilla? Madder.'==f:
             ret = InstallVMD(system, settings, globalsettings)
         if 'GMDX v9'==f:
-            ret = InstallGMDXNewExe(system, settings, 'GMDXv9')
+            ret = InstallGMDXNewExe(system, settings, globalsettings, 'GMDXv9')
         if 'GMDX RSD'==f:
             ret = InstallGMDX(system, settings, 'GMDXvRSD')
         if 'GMDX v10'==f:
             ret = CreateModConfigs(system, settings, globalsettings, 'GMDX', 'GMDXv10')
         if 'GMDX AE'==f:
-            ret = InstallGMDXAE(system, settings, 'GMDX_AE')
+            ret = InstallGMDXAE(system, settings, globalsettings, 'GMDX_AE')
         if 'Revision'==f:
             ret = InstallRevision(system, settings, globalsettings)
         if 'HX'==f:
@@ -465,7 +465,7 @@ def InstallGMDX(system:Path, settings:dict, exename:str):
 
     CopyPackageFiles('GMDX', game, ['GMDXRandomizer.u'])
 
-def InstallGMDXNewExe(system:Path, settings:dict, exename:str):
+def InstallGMDXNewExe(system:Path, settings:dict, globalsettings:dict, exename:str):
 
     if not IsWindows(): #On non-Windows, keep doing the old in-place install method
         ret = InstallGMDX(system, settings, 'GMDXv9')
@@ -479,9 +479,6 @@ def InstallGMDXNewExe(system:Path, settings:dict, exename:str):
     Mkdir(game/'SaveGMDXRando', exist_ok=True)
 
     newexename = exename+'Randomizer'
-    #randoexename = exename+'Randomizer.exe'
-    #randoininame = exename+'Randomizer.ini'
-    #randointname = exename+'Randomizer.int'
 
     # Determine whether we want to launch through the original GMDX_AE.exe or through a new GMDXAERandomizer.exe
     newexe=False
@@ -490,6 +487,7 @@ def InstallGMDXNewExe(system:Path, settings:dict, exename:str):
         exe_source = GetSourcePath() / '3rdParty' / 'DeusExeModern' / "DeusEx.exe" # Use the latest and greatest DeusExeModern
         exedest:Path = system / (newexename+'.exe')
         CopyExeTo(exe_source, exedest)
+        MakeShortcut(exedest, exedest.stem, globalsettings)
 
     origconfpath = game / exename / 'System' / 'gmdx.ini'
     newconfpath = origconfpath
@@ -508,7 +506,7 @@ def InstallGMDXNewExe(system:Path, settings:dict, exename:str):
     CopyTo(intfile, intdest)
 
 
-def InstallGMDXAE(system:Path, settings:dict, exename:str):
+def InstallGMDXAE(system:Path, settings:dict, globalsettings:dict, exename:str):
     game = system.parent
     AskKillGame(system/'GMDX_AE.exe')
     AskKillGame(system/'GMDXAERandomizer.exe')
@@ -522,6 +520,7 @@ def InstallGMDXAE(system:Path, settings:dict, exename:str):
         exe_source = GetSourcePath() / '3rdParty' / 'DeusExeModern' / "DeusEx.exe" # Use the latest and greatest DeusExeModern (AE already uses this, but it might not be as up to date?)
         exedest:Path = system / 'GMDXAERandomizer.exe'
         CopyExeTo(exe_source, exedest)
+        MakeShortcut(exedest, exedest.stem, globalsettings)
 
     origconfpath = GetDocumentsDir(system) / 'Deus Ex' / 'Mods' / exename / 'System' / 'DeusEx.ini'
     newconfpath = origconfpath
