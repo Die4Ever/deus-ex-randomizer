@@ -476,7 +476,7 @@ def InstallGMDXAE(system:Path, settings:dict, exename:str):
     newexe=False
     if settings.get('install') and settings.get('GMDXAERandomizer.exe', True): #Always default to a separate exe, unless explicitly chosen to not
         newexe=True
-        exe_source = system / 'DeusEx.exe' #Use the launcher that already exists
+        exe_source = GetSourcePath() / '3rdParty' / 'DeusExeModern' / "DeusEx.exe" # Use the latest and greatest DeusExeModern (AE already uses this, but it might not be as up to date?)
         exedest:Path = system / 'GMDXAERandomizer.exe'
         CopyExeTo(exe_source, exedest)
 
