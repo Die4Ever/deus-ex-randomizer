@@ -757,8 +757,9 @@ function SuperDrawTargetAugmentation(GC gc)
                     //Put the crosshairs at the end of the aim laser, OBVIOUSLY
                     ConvertVectorToCoordinates(laser.spot[0].Location,x,y);
                 } else {
-                    x = int(w * 0.5)-1;
-                    y = int(h * 0.5)-1;
+                    //RANDO: Add a +0.5 to round better.  Fixes misaligned crosshairs at some resolutions
+                    x = int((w * 0.5)+0.5)-1;
+                    y = int((h * 0.5)+0.5)-1;
                 }
 
                 // scale based on screen resolution - default is 640x480
@@ -773,15 +774,21 @@ function SuperDrawTargetAugmentation(GC gc)
                 gc.SetTileColorRGB(0,0,0);
                 for (i=1; i>=0; i--)
                 {
-                    gc.DrawBox(x+i, y-mult+i, 1, corner, 0, 0, 1, Texture'Solid');
-                    gc.DrawBox(x+i, y+mult-corner+i, 1, corner, 0, 0, 1, Texture'Solid');
-                    gc.DrawBox(x-(corner-1)/2+i, y-mult+i, corner, 1, 0, 0, 1, Texture'Solid');
-                    gc.DrawBox(x-(corner-1)/2+i, y+mult+i, corner, 1, 0, 0, 1, Texture'Solid');
+                    //Top
+                    gc.DrawBox(x+i, y-mult+i, 1, corner, 0, 0, 1, Texture'Solid'); //Outward line
+                    gc.DrawBox(x-(corner-1)/2+i, y-mult+i, corner, 1, 0, 0, 1, Texture'Solid'); //Crossbar
 
-                    gc.DrawBox(x-mult+i, y+i, corner, 1, 0, 0, 1, Texture'Solid');
-                    gc.DrawBox(x+mult-corner+i, y+i, corner, 1, 0, 0, 1, Texture'Solid');
-                    gc.DrawBox(x-mult+i, y-(corner-1)/2+i, 1, corner, 0, 0, 1, Texture'Solid');
-                    gc.DrawBox(x+mult+i, y-(corner-1)/2+i, 1, corner, 0, 0, 1, Texture'Solid');
+                    //Bottom
+                    gc.DrawBox(x+i, y+mult-corner+i, 1, corner, 0, 0, 1, Texture'Solid'); //Outward line
+                    gc.DrawBox(x-(corner-1)/2+i, y+mult+i, corner, 1, 0, 0, 1, Texture'Solid'); //Crossbar
+
+                    //Left
+                    gc.DrawBox(x-mult+i, y+i, corner, 1, 0, 0, 1, Texture'Solid'); //Outward line
+                    gc.DrawBox(x-mult+i, y-(corner-1)/2+i, 1, corner, 0, 0, 1, Texture'Solid'); //Crossbar
+
+                    //Right
+                    gc.DrawBox(x+mult-corner+i, y+i, corner, 1, 0, 0, 1, Texture'Solid'); //Outward line
+                    gc.DrawBox(x+mult+i, y-(corner-1)/2+i, 1, corner, 0, 0, 1, Texture'Solid'); //Crossbar
 
                     gc.SetTileColor(crossColor);
                 }
