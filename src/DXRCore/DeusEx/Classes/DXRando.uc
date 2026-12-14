@@ -30,6 +30,10 @@ var transient bool bIsOpeningURL;
 var transient bool RevisionMaps;
 #endif
 
+#ifdef vmd
+var transient int VMDVersion;
+#endif
+
 replication
 {
     reliable if( Role==ROLE_Authority )
@@ -122,6 +126,10 @@ function DXRInit()
     RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(Player,true);
 #endif
 
+#ifdef vmd
+    VMDVersion = GetVMDVersion(Player,true);
+#endif
+
     flagbase = Player.FlagBase;
 #ifdef hx
     flagbase = HXGameInfo(Level.Game).Steve.FlagBase;
@@ -140,6 +148,34 @@ function DXRInit()
 #endif
     LoadModules();
     RandoEnter();
+}
+
+static function int GetVMDVersion(#var(PlayerPawn) player, optional bool init)
+{
+#ifndef vmd
+    return -1;
+#elseif vmd175
+    return 175;
+#elseif vmd2
+    local int version;
+    local class<Object> c;
+    local DXRando dxr;
+
+    dxr = class'DXRando'.default.dxr;
+
+    if (init){
+        version = 200; //Assume 2.0 to start
+
+        c = class<Object>(DynamicLoadObject("DeusEx.VMDSkillGalaxy",class'class'));
+        if (c!=None){ // By WCCC's suggestion.  If VMDSkillGalaxy exists, it's 2.25.
+            version = 225;
+        }
+    } else {
+        version = dxr.VMDVersion;
+    }
+
+    return version;
+#endif
 }
 
 simulated event PreTravel()
