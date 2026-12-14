@@ -22,5 +22,6 @@
   - When trying to remove unreachable gas grenades in the Superfreighter Lower Decks (Mission 9), it will no longer be able to remove gas grenades from your inventory.
   - The accuracy crosshairs should now line up with the central crosshairs at all resolutions and scaling multipliers (hopefully).
   - (VMD2) Hitting the third switch for the Tong ending now actually opens the glass case protecting the final button.
+  - (GMDX) The security bot on the Liberty Island docks now is permanently hostile to the NSF robots, instead of having no defined alliance.  This means it will no longer be possible for the robot to become hostile against the player if it sees an NSF robot attacking the player.
 
 </details>
