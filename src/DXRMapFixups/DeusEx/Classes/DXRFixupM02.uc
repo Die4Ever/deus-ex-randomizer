@@ -743,6 +743,11 @@ function PreFirstEntryMapFixes()
             }
         }
 
+        if (#defined(gmdx)){
+            //The receptionist area has some Containers and a few regular items, but is tightly locked up in M02
+            MassSetSecretGoalBoxAll(vectm(-446.4,-126.5,-129.2),vectm(-190.5,126.8,-318.5),true);
+        }
+
         if (VanillaMaps){
             Spawn(class'PlaceholderItem',,, vectm(130,1535,-275)); //Entry Table
             Spawn(class'PlaceholderItem',,, vectm(360,-565,-275)); //Courtyard tree
