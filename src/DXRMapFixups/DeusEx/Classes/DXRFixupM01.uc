@@ -224,6 +224,7 @@ function PreFirstEntryMapFixes()
         FixUNATCOCarterCloset();
         MakeTurretsNonHostile(); //Revision has hostile turrets near jail
         SpeedUpUNATCOFurnaceVent();
+        FixUNATCOJailCells(dxr.dxinfo.missionNumber);
 
         foreach AllActors(#switch(injections: class'Newspaper', class'DXRInformationDevices'), np)
         {

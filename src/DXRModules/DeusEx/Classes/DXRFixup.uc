@@ -999,6 +999,47 @@ function FixUNATCOCarterCloset()
 
     //Don't shuffle anything inside, and don't spawn anything in there either
     MassSetSecretGoalBoxAll(min_pos, max_pos, true);
+}
+
+function FixUNATCOJailCells(int missionNum)
+{
+    local bool RevisionMaps;
+    local Vector max1,min1,max2,min2, intmin, intmax;
+
+    RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
+    player().ClientMessage("Fixing UNATCO Jail Cells, Mission "$missionNum);
+
+    if (RevisionMaps){
+        //Cell 1 is the one that doesn't have the interrogation
+        min1 = vectm(-1541,-577,-100);
+        max1 = vectm(-2194,-830,180);
+
+        //Cell 2 in Revision also doesn't have the interrogation
+        min2 = vectm(-1541,-1089,-100);
+        max2 = vectm(-2194,-1342,180);
+
+        //Revision has an actual interrogation room
+        intmin = vectm(-2642,-761,-100);
+        intmax = vectm(-2405,-1070,180);
+
+    } else {
+        //Cell 1 is the one that doesn't have the interrogation
+        min1 = vectm(-2081,-737,-100);
+        max1 = vectm(-2734,-990,180);
+
+        //Cell 2 is the one that has the interrogation in mission 3
+        intmin = vectm(-2081,-1249,-100);
+        intmax = vectm(-2734,-1502,180);
+    }
+
+    //Don't shuffle anything inside, and don't spawn anything in there either
+    MassSetSecretGoalBoxAll(min1, max1, true);
+    if (RevisionMaps){
+        MassSetSecretGoalBoxAll(min2, max2, true);
+    }
+    if (missionNum!=3){
+        MassSetSecretGoalBoxAll(intmin, intmax, true);
+    }
 
 }
 

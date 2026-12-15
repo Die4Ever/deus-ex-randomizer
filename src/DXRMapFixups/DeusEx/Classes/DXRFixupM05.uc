@@ -260,6 +260,7 @@ function PreFirstEntryMapFixes()
             class'FakeMirrorInfo'.static.Create(self,vectm(2475,1872,-80),vectm(2450,2064,-16)); //Mirror window at level 4 entrance
         }
         SpeedUpUNATCOFurnaceVent();
+        FixUNATCOJailCells(dxr.dxinfo.missionNumber);
 
         foreach AllActors(class'#var(prefix)Terrorist', miguel){
             miguel.bHateShot=False;

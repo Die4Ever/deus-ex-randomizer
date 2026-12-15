@@ -25,5 +25,6 @@
   - (GMDX) The security bot on the Liberty Island docks now is permanently hostile to the NSF robots, instead of having no defined alliance.  This means it will no longer be possible for the robot to become hostile against the player if it sees an NSF robot attacking the player.
   - (GMDX) Items in the Mission 2 Free Clinic receptionist's room will no longer be shuffled, since the room is generally not accessible.
   - Rolling carts will no longer stop being able to roll if they are picked up shortly after being pushed.
+  - Medbots and Repairbots will no longer randomly spawn inside the locked jail cells of UNATCO HQ.
 
 </details>
