@@ -202,6 +202,9 @@ function ReplaceActors()
         else if( #var(prefix)AlarmUnit(a) != None ) {
             ReplaceAlarmUnit(#var(prefix)AlarmUnit(a));
         }
+        else if( #var(prefix)Cart(a) != None ) {
+            ReplaceGenericDecoration(a,class'#var(injectsprefix)Cart');
+        }
 #ifdef gmdxnotae
         else if( WeaponGEPGun(a) != None ) {
             ReplaceGepGun(WeaponGEPGun(a));
