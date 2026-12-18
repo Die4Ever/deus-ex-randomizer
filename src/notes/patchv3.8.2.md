@@ -26,5 +26,6 @@
   - (GMDX) Items in the Mission 2 Free Clinic receptionist's room will no longer be shuffled, since the room is generally not accessible.
   - Rolling carts will no longer stop being able to roll if they are picked up shortly after being pushed.
   - Medbots and Repairbots will no longer randomly spawn inside the locked jail cells of UNATCO HQ.
+  - Allies of the NSF in the 747 Hangar (Mission 3) will now be more completely cleaned up after mission is completed.
 
 </details>
