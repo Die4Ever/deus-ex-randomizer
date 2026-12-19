@@ -305,11 +305,27 @@ static function bool IsMeleeWeapon(Inventory item)
 
 static function Ammo GiveAmmoForWeapon(Pawn p, DeusExWeapon w, int add_ammo)
 {
-    local int i;
+    local int i, v;
     local class<Ammo> origAmmoClass;
 
     if( w == None || add_ammo <= 0 )
         return None;
+
+#ifdef vmd2
+    if (w.VMDIsThrownWeapon()){
+        v = class'DXRando'.static.GetVMDVersion();
+        if (v>=225){
+            //VMD 2.25 makes throwables track their ammo directly themselves in NumThrowables
+            //Unfortunately, this property is new to 2.25, but shares a build with 2.0, so...
+            i = int(w.GetPropertyText("NumThrowables"));
+            //m = int(w.GetPropertyText("MaxThrowables"));
+            //i = Min(m,i+add_ammo); //Don't go over the maximum
+            i=i+add_ammo;
+            w.SetPropertyText("NumThrowables",string(i));
+            return None;
+        }
+    }
+#endif
 
     origAmmoClass = w.AmmoName;
     // check if the pawn already has one of the alternate ammo types, really only useful for crossbow
@@ -342,10 +358,20 @@ static function Inventory GiveExistingItem(Pawn p, Inventory item, optional int 
     local DeusExPickup pickup;
     local DeusExPlayer player;
     local bool PlayerTraveling;
+    local bool VMD225Throwable;
+    local int i, v;
 
     if( item == None ) return None;
-
     player = #var(PlayerPawn)(p);
+
+    VMD225Throwable = False;
+#ifdef vmd2
+    if (DeusExWeapon(item)!=None && DeusExWeapon(item).VMDIsThrownWeapon()){
+        v = class'DXRando'.static.GetVMDVersion();
+        VMD225Throwable = (v >= 225);
+    }
+#endif
+
     if( Ammo(item) != None ) {
         a = Ammo(p.FindInventoryType(item.class));
         if( a != None ) {
@@ -364,11 +390,18 @@ static function Inventory GiveExistingItem(Pawn p, Inventory item, optional int 
     }
 
     if( DeusExWeapon(item) != None ) {
-        w = DeusExWeapon(p.FindInventoryType(item.class));
-        if( w != None ) {
-            GiveAmmoForWeapon(p, w, 1 + add_ammo);
-            item.Destroy();
-            return w;
+        if (!VMD225Throwable){
+            w = DeusExWeapon(p.FindInventoryType(item.class));
+            if( w != None) {
+                GiveAmmoForWeapon(p, w, 1 + add_ammo);
+                item.Destroy();
+                return w;
+            }
+        } else {
+            //For VMD 2.25 throwables, set the ammo in the weapon directly
+            i = int(item.GetPropertyText("NumThrowables"));
+            i += (add_ammo);
+            item.SetPropertyText("NumThrowables",string(i));
         }
     }
 
@@ -413,7 +446,9 @@ static function Inventory GiveExistingItem(Pawn p, Inventory item, optional int 
         player.FlagBase.SetBool('PlayerTraveling', true);
     }
 
-    GiveAmmoForWeapon(p, DeusExWeapon(item), add_ammo);
+    if (!VMD225Throwable){
+        GiveAmmoForWeapon(p, DeusExWeapon(item), add_ammo);
+    }
 
     if( player != None )
         player.UpdateBeltText(item);
@@ -437,6 +472,31 @@ static function ApplyDefaultAugmentiqueSkin(Inventory w, Pawn p)
 #endif
 }
 
+static function int GiveVMD225ThrowableAmmo(Inventory w, Pawn p, int amount)
+{
+    local int i, v;
+    local DeusExWeapon dxw;
+
+#ifdef vmd2
+    dxw = DeusExWeapon(w);
+    if (dxw==None) return amount;
+    if (dxw.VMDIsThrownWeapon()){
+        v = class'DXRando'.static.GetVMDVersion();
+        if (v>=225){
+            if (amount==0) amount=dxw.PickupAmmoCount;
+            //VMD 2.25 makes throwables track their ammo directly themselves in NumThrowables
+            //Unfortunately, this property is new to 2.25, but shares a build with 2.0, so...
+            i = int(w.GetPropertyText("NumThrowables"));
+            //m = int(w.GetPropertyText("MaxThrowables"));
+            i = amount; //Theoretically we want to check against the maximum, but...
+            dxw.SetPropertyText("NumThrowables",string(i));
+            amount = 0;
+        }
+    }
+#endif
+    return amount;
+}
+
 static function inventory GiveItem(Pawn p, class<Inventory> iclass, optional int amount)
 {
     local inventory item;
@@ -455,6 +515,7 @@ static function inventory GiveItem(Pawn p, class<Inventory> iclass, optional int
     if( item == None ) return None;
 
     ApplyDefaultAugmentiqueSkin(item,p);
+    amount = GiveVMD225ThrowableAmmo(item,p,amount);
 
     if(DeusExPickup(item)!=None && amount > 0) {
         DeusExPickup(item).NumCopies = amount;

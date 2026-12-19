@@ -127,7 +127,7 @@ function DXRInit()
 #endif
 
 #ifdef vmd
-    VMDVersion = GetVMDVersion(Player,true);
+    VMDVersion = GetVMDVersion(true);
 #endif
 
     flagbase = Player.FlagBase;
@@ -150,7 +150,7 @@ function DXRInit()
     RandoEnter();
 }
 
-static function int GetVMDVersion(#var(PlayerPawn) player, optional bool init)
+static function int GetVMDVersion(optional bool init)
 {
 #ifndef vmd
     return -1;
