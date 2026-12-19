@@ -440,6 +440,14 @@ static function Inventory GiveExistingItem(Pawn p, Inventory item, optional int 
     } else {
         item.GiveTo(p);
         item.SetBase(p);
+
+        #ifdef vmd2
+        if (VMDBufferPawn(p)!=None && ChargedPickup(item)!=None){
+            //At least right now, this stuff only applies to things that are ChargedPickups
+            //So we can cut down how much this runs at least a little bit
+            VMDBufferPawn(p).PostSpecialStatCheck();
+        }
+        #endif
     }
 
     if(PlayerTraveling) {

@@ -28,5 +28,6 @@
   - Medbots and Repairbots will no longer randomly spawn inside the locked jail cells of UNATCO HQ.
   - Allies of the NSF in the 747 Hangar (Mission 3) will now be more completely cleaned up after mission is completed.
   - (VMD2.25) Throwable weapons are now properly given to the player at the start of the game with a correct amount of ammo.
+  - (VMD2.25) Wearable items show up properly on enemies when given by the randomizer and after helmet randomization occurs.
 
 </details>

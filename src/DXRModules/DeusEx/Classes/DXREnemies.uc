@@ -473,6 +473,11 @@ function CheckHelmet(ScriptedPawn p)
             }
         }
     }
+    #ifdef vmd2
+    if (VMDBufferPawn(p)!=None){
+        VMDBufferPawn(p).PostSpecialStatCheck();
+    }
+    #endif
 }
 
 function AddDXRCredits(CreditsWindow cw)
