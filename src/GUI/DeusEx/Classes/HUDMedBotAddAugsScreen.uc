@@ -6,6 +6,16 @@ function CreateMedbotLabel() {}
 
 function CreateButtons()
 {
+    if (#defined(gmdxae) ||
+        (#defined(vmd2) && class'DXRando'.static.GetVMDVersion()>=225)){
+        CreateButtonsAddOn();
+    } else {
+        CreateButtonsFresh();
+    }
+}
+
+function CreateButtonsFresh()
+{
     local PersonaButtonBarWindow winActionButtons;
 
     winActionButtons = PersonaButtonBarWindow(winClient.NewChild(Class'PersonaButtonBarWindow'));
@@ -17,6 +27,28 @@ function CreateButtons()
 
     btnInstall = PersonaActionButtonWindow(winActionButtons.NewChild(Class'DXRPersonaActionButtonWindow'));
     btnInstall.SetButtonText(InstallButtonLabel);
+}
+
+function CreateButtonsAddOn()
+{
+    local PersonaButtonBarWindow winActionButtons;
+    local int w;
+
+    Super.CreateButtons();
+
+    //Find the original button bar and reuse that
+    winActionButtons = PersonaButtonBarWindow(btnInstall.GetParent());
+    //winActionButtons.SetPos(346, 371); //I don't think there's any reason to change where the existing button bar is?
+    w = 150; //Vanilla is 96, VMD2.25 is 192.  Needs to be wider than vanilla for more buttons
+    if (#defined(vmd2) && class'DXRando'.static.GetVMDVersion()>=225){
+        w = 192; //192 seems fine for 3 buttons still
+    }
+    winActionButtons.SetWidth(w);
+
+    //btnRemove = PersonaActionButtonWindow(winActionButtons.NewChild(Class'DXRPersonaActionButtonWindow'));
+    btnRemove = PersonaActionButtonWindow(winActionButtons.NewChild(Class'PersonaActionButtonWindow'));
+    btnRemove.SetButtonText("|&Remove");
+    btnRemove.Lower(); // "Lower" pushes it to the right, "Raise" pushes it to the left
 }
 
 function EnableButtons()
