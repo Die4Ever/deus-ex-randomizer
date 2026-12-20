@@ -45,10 +45,13 @@ function CreateButtonsAddOn()
     }
     winActionButtons.SetWidth(w);
 
-    //btnRemove = PersonaActionButtonWindow(winActionButtons.NewChild(Class'DXRPersonaActionButtonWindow'));
-    btnRemove = PersonaActionButtonWindow(winActionButtons.NewChild(Class'PersonaActionButtonWindow'));
+    btnRemove = PersonaActionButtonWindow(winActionButtons.NewChild(Class'DXRPersonaActionButtonWindow'));
     btnRemove.SetButtonText("|&Remove");
     btnRemove.Lower(); // "Lower" pushes it to the right, "Raise" pushes it to the left
+
+#ifdef gmdxae
+    chkAutoswitch.SetPos(346 + w + 4, 373); //AE adds a checkbox to the right of the install button, needs to move over to fit the remove button
+#endif
 }
 
 function EnableButtons()
