@@ -15,6 +15,11 @@
         "out_dir": "C:/Program Files (x86)/Steam/steamapps/common/Deus Ex GMDX/",
         "preproc_definitions": { }
     },
+    "gmdxae": {
+        "source_path": "C:/Program Files (x86)/Steam/steamapps/common/Deus Ex GMDXAE Backup/",
+        "out_dir": "C:/Program Files (x86)/Steam/steamapps/common/Deus Ex GMDXAE/",
+        "preproc_definitions": { }
+    },
     "revision": {
         "source_path": "C:/Program Files (x86)/Steam/steamapps/common/Deus Ex Revision Backup/",
         "out_dir": "C:/Program Files (x86)/Steam/steamapps/common/Deus Ex Revision Rando/",
