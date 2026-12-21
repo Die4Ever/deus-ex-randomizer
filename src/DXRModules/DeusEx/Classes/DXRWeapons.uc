@@ -335,6 +335,12 @@ static simulated function float GetDefaultProjDamage(class<Projectile> p)
             return 50.0;
         }
 
+    case class'#var(prefix)Shuriken':
+        if(#defined(gmdxae)) return 14.0;
+        if(#defined(gmdx)) return 18.0;
+        if(ShifterBiomod) return 22.0;
+        return 15.0;
+
 #ifdef vmd
     case class'PlasmaBoltMini':// (used by PS20): Does 30 damage stock, with smaller radius. Fired in pairs.
         return 30.0;

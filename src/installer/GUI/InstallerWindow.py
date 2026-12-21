@@ -352,7 +352,7 @@ class InstallerWindow(GUIBase):
         self.FixColors(self.deus_nsf_d3d10_lighting)
         self.row+=1
 
-        self.globalsettings['d3d10_textures'] = self.Radios('Which method to use for D3D10 texture filtering:', 'Smooth', pad, pad, advanced=True,
+        self.globalsettings['d3d10_textures'] = self.Radios('Which method to use for D3D10 texture filtering (Legacy Only):', 'Smooth', pad, pad, advanced=True,
             options=OrderedDict(
                 Retro={ 'text': "Deus_nsf D3D10 retro texture filtering", 'hover': "Tweaked D3D10 shaders for retro texture filtering.\nMay require more powerful hardware." },
                 Balanced={ 'text': "Deus_nsf D3D10 semi-retro texture filtering", 'hover': "Tweaked D3D10 shaders for semi-retro texture filtering.\nMay require more powerful hardware." },
@@ -434,6 +434,8 @@ class InstallerWindow(GUIBase):
             extra += '\nCreated DXRando.exe'
         if flavors.get('Vanilla? Madder.', {}).get('install') and IsWindows():
             extra += '\nCreated VMDRandomizer.exe'
+        if flavors.get('GMDX v9', {}).get('install') and IsWindows():
+            extra += '\nCreated GMDXv9Randomizer.exe'
         if flavors.get('GMDX AE', {}).get('install') and flavors.get('GMDX AE', {}).get('GMDXAERandomizer.exe',True):
             extra += '\nCreated GMDXAERandomizer.exe'
         if extra:

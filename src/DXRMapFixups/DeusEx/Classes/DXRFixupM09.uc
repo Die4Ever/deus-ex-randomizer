@@ -230,11 +230,11 @@ function PreFirstEntryMapFixes()
             foreach AllActors(class'#var(prefix)Teleporter',t){
                 if (t.Tag=='ToAbove') break;
             }
-            gas = WeaponGasGrenade(findNearestToActor(class'WeaponGasGrenade',t));
+            gas = WeaponGasGrenade(findNearestToActor(class'WeaponGasGrenade',t, 200));
             if (gas!=None){
                 gas.Destroy();
             }
-            gas = WeaponGasGrenade(findNearestToActor(class'WeaponGasGrenade',t));
+            gas = WeaponGasGrenade(findNearestToActor(class'WeaponGasGrenade',t, 200));
             if (gas!=None){
                 gas.Destroy();
             }

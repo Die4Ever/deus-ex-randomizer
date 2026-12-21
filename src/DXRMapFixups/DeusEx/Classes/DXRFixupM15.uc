@@ -304,6 +304,7 @@ function PreFirstEntryMapFixes_Final(bool isVanilla, bool isGmdx)
         switch(disp.Tag) {
         case 'button_3':
         case 'RButton3':
+        case 'button_3dispatcher': //VMD
             disp.OutEvents[6] = 'Check_Generator_overload';
             // fallthrough
         case 'button_1':

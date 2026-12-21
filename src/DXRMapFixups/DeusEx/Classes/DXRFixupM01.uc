@@ -59,6 +59,7 @@ function PreFirstEntryMapFixes()
     local #var(prefix)InformationDevices id;
     local #var(prefix)DatalinkTrigger dlt;
     local #var(prefix)TerroristCommander leo;
+    local #var(prefix)SecurityBot2 sb2;
 #ifdef gmdx
     local SpecialCaseTrigger sct;
 #endif
@@ -170,6 +171,18 @@ function PreFirstEntryMapFixes()
         }
     #endif
 
+        if (#defined(gmdx)){
+            //GMDX leaves the SecurityBot2 on the docks with no alliance set for NSFRobots, which means it can temporarily become
+            //allied with it if it feels slighted in some way.  The bot on the other side of the island is actively hostile to
+            //NSFRobots, and the one on the dock is hostile to it in vanilla, so it's like GMDX just took the alliance away by
+            //accident maybe?  There'd be no real reason to get rid of it, as far as I can tell.
+            foreach AllActors(class'#var(prefix)SecurityBot2',sb2){
+                if (sb2.Alliance!='UNATCO') continue; //Just in case, but shouldn't be necessary
+                ChangeInitialAlliance(sb2,'NSFRobots',-1,true);
+                sb2.ChangeAlly('NSFRobots',-1,true);
+            }
+        }
+
         Spawn(class'PlaceholderItem',,, vectm(2378.5,-10810.9,-857)); //Sunken Ship
         Spawn(class'PlaceholderItem',,, vectm(2436,-10709.4,-857)); //Sunken Ship
         Spawn(class'PlaceholderContainer',,, vectm(1376,-9952.5,-271)); //Harley's house
@@ -211,6 +224,7 @@ function PreFirstEntryMapFixes()
         FixUNATCOCarterCloset();
         MakeTurretsNonHostile(); //Revision has hostile turrets near jail
         SpeedUpUNATCOFurnaceVent();
+        FixUNATCOJailCells(dxr.dxinfo.missionNumber);
 
         foreach AllActors(#switch(injections: class'Newspaper', class'DXRInformationDevices'), np)
         {

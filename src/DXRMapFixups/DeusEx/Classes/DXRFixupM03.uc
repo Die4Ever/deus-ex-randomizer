@@ -657,6 +657,7 @@ function PreFirstEntryMapFixes()
         FixAlexsEmail();
         MakeTurretsNonHostile(); //Revision has hostile turrets near jail
         SpeedUpUNATCOFurnaceVent();
+        FixUNATCOJailCells(dxr.dxinfo.missionNumber);
 
         if(class'MenuChoice_BalanceMaps'.static.AllEnabled()) {
             k = Spawn(class'#var(prefix)NanoKey',,, vectm(965,900,-28));
@@ -781,7 +782,7 @@ function AnyEntryMapFixes()
 
         break;
     case "03_NYC_HANGAR":
-        CleanUpNSFAfterLebedev(); //Remove clones after meeting Lebedev
+        CleanUpNSFAfterLebedev('NSF'); //Remove clones after meeting Lebedev (The guys here are non-hostile, so we have to be aggressive)
         GMDXFixMechanicConvo();
         break;
     case "03_NYC_AIRFIELDHELIBASE":
@@ -907,7 +908,7 @@ function PreTravelMapFixes()
 //#endregion
 
 //#region Clean Up NSF
-function CleanUpNSFAfterLebedev()
+function CleanUpNSFAfterLebedev(optional name strictAlliance)
 {
     local ScriptedPawn P;
     local bool trashEm;
@@ -924,6 +925,12 @@ function CleanUpNSFAfterLebedev()
     {
         foreach AllActors(class'ScriptedPawn', P)
         {
+            if (strictAlliance!=''){
+                if (P.Alliance==strictAlliance) {
+                    P.Destroy();
+                    continue;
+                }
+            }
             if (P.GetAllianceType('player')!=ALLIANCE_Hostile) continue; //Only destroy enemies
             if (InStr(P.Tag,"_clone")!=-1) P.Destroy();
         }
