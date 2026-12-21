@@ -17,9 +17,10 @@
   - The key to open the "Quick Augs" menu must be bound manually.  In the GMDXUser.ini or RevisionUser.ini file, go to the \[Engine.Input\] section and find the key you want to bind to open the "Quick Augs" screen.  Change it so that it maps to UpgradeAugs, eg. to make G open the menu: `G=UpgradeAugs`
 - Two new beta game modes: Edge of Tomorrow and Edge of Halloween. No saving allowed, when you die you go back to the start of the seed but you get to keep your skills and skill points.
 - New beta game mode: WaltonWare x3
+- Support for Revision v1.7.5 (we hotfixed this in today, so if you downloaded v3.8.1 earlier today and it isn't working, try downloading again)
 
 ## GMDX Major Changes
-  - First beta of GMDX Augmented Edition Randomizer!
+  - First beta of GMDX Augmented Edition Randomizer! [Join our Discord for more info.](https://mods4ever.com/discord)
   - When loading an old save, you may experience some oddities until you progress to a new map.  We would recommend progressing until the end of a mission before updating, or start a new game.
 
 <details>
