@@ -970,12 +970,7 @@ function PreFirstEntryMapFixes()
 
     //#region Smuggler
         case "08_NYC_SMUG":
-            foreach AllActors(class'#var(DeusExPrefix)Mover', d,'botordertrigger') {
-                d.tag = 'botordertriggerDoor';
-            }
-            oot = Spawn(class'OnceOnlyTrigger');
-            oot.Event='botordertriggerDoor';
-            oot.Tag='botordertrigger';
+            SmugglerBotDoorOnceOnly(dxr.dxinfo.missionNumber);
 
             if (class'DXRMapVariants'.static.IsGMDXMaps(player()) && class'MenuChoice_BalanceMaps'.static.ModerateEnabled()){
                 FixGMDXSmugglerBots();

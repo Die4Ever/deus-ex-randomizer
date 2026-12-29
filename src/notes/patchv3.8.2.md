@@ -31,5 +31,6 @@
   - (VMD2.25) Throwable weapons are now properly given to the player at the start of the game with a correct amount of ammo.
   - (VMD2.25) Wearable items show up properly on enemies when given by the randomizer and after helmet randomization occurs.
   - (VMD2.25) Medbots now show the "Preview" button on the Augmentations screen to see the aug upgrade tree for installable augs.
+  - (GMDX) Lasers in Smuggler's Lair (Missions 2, 4, 8) can no longer be triggered multiple times to close the bot door again.
 
 </details>

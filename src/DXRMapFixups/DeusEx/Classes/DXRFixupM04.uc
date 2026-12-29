@@ -708,12 +708,7 @@ function PreFirstEntryMapFixes()
 
     //#region Smuggler
     case "04_NYC_SMUG":
-        foreach AllActors(class'#var(DeusExPrefix)Mover', door,'botordertrigger') {
-            door.tag = 'botordertriggerDoor';
-        }
-        oot = Spawn(class'OnceOnlyTrigger');
-        oot.Event='botordertriggerDoor';
-        oot.Tag='botordertrigger';
+        SmugglerBotDoorOnceOnly(dxr.dxinfo.missionNumber);
 
         foreach AllActors(class'Smuggler', smug) {
             smug.bImportant = true;

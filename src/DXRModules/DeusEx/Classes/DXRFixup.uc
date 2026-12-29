@@ -982,6 +982,30 @@ function MakeTurretsNonHostile()
     }
 }
 
+//Stick a OnceOnlyTrigger between the lasers and the door for Smuggler's bot
+//so you can't close it again
+function SmugglerBotDoorOnceOnly(int missionNum)
+{
+    local OnceOnlyTrigger oot;
+    local #var(DeusExPrefix)Mover d;
+    local Name doortag;
+
+    doortag = 'botordertrigger';
+    if (#defined(gmdx) && missionNum!=8){
+        //GMDX uses a different tag for the door in missions 2 and 4,
+        //but then reuses the vanilla tag in mission 8.  Cool, dude.
+        doortag = 'InitiateOrder';
+    }
+
+    foreach AllActors(class'#var(DeusExPrefix)Mover', d,doortag) {
+        d.tag = 'botordertriggerDoor';
+    }
+
+    oot = Spawn(class'OnceOnlyTrigger');
+    oot.Event='botordertriggerDoor';
+    oot.Tag=doortag;
+}
+
 function FixUNATCOCarterCloset()
 {
     local bool RevisionMaps;

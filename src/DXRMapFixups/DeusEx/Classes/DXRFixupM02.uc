@@ -653,13 +653,7 @@ function PreFirstEntryMapFixes()
 
     //#region Smuggler
     case "02_NYC_SMUG":
-        foreach AllActors(class'#var(DeusExPrefix)Mover', d,'botordertrigger') {
-            d.tag = 'botordertriggerDoor';
-        }
-
-        oot = Spawn(class'OnceOnlyTrigger');
-        oot.Event='botordertriggerDoor';
-        oot.Tag='botordertrigger';
+        SmugglerBotDoorOnceOnly(dxr.dxinfo.missionNumber);
 
         if (class'MenuChoice_BalanceMaps'.static.ModerateEnabled()){
             //The bot will no longer directly be ordered to attack the player
