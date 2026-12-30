@@ -120,6 +120,7 @@ function PreFirstEntryMapFixes()
     local MoverPropTrigger mpt;
     local #var(prefix)AlarmLight al;
     local #var(prefix)Switch2 sw;
+    local #var(prefix)HKMarketLight hkml;
     local int i;
 
     local bool VanillaMaps, GMDXMaps, RevisionMaps;
@@ -296,6 +297,24 @@ function PreFirstEntryMapFixes()
                 gordon.LeaveWorld();
                 break;
             }
+        }
+
+        if (#defined(gmdxnotae) && class'MenuChoice_BalanceMaps'.static.MinorEnabled()){
+            //The little locked up storefront next to the flower shop has bad collision on the locked grating
+            //In vanilla, this doesn't matter, because there are lights conveniently placed inside to block
+            //the mission collision.  GMDX moves those lights in such a way that lets you squeeze through
+            //the grating without actually opening it.  Get rid of the GMDX lights and put the vanilla ones
+            //back where they were
+            foreach RadiusActors(class'#var(prefix)HKMarketLight',hkml,75, vectm(384,-535, 104)){
+                //The original lights are at X 344, 384, and 422, so roughly 40 units apart.  Radius 75 for good measure?
+                hkml.Destroy();
+            }
+
+            //Spawn the vanilla lights
+            Spawn(class'#var(prefix)HKMarketLight',,, vectm(316.3,-532.5,103.9));
+            Spawn(class'#var(prefix)HKMarketLight',,, vectm(351.2,-532.5,103.9));
+            Spawn(class'#var(prefix)HKMarketLight',,, vectm(428.8,-532.5,103.9));
+            Spawn(class'#var(prefix)HKMarketLight',,, vectm(463.7,-532.5,103.9));
         }
 
         if (VanillaMaps){

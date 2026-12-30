@@ -32,5 +32,6 @@
   - (VMD2.25) Wearable items show up properly on enemies when given by the randomizer and after helmet randomization occurs.
   - (VMD2.25) Medbots now show the "Preview" button on the Augmentations screen to see the aug upgrade tree for installable augs.
   - (GMDX) Lasers in Smuggler's Lair (Missions 2, 4, 8) can no longer be triggered multiple times to close the bot door again.
+  - (GMDXv9) It is no longer possible to walk through the locked grate on the storefront next to the flower shop in the Wan Chai Market (Mission 6).
 
 </details>
