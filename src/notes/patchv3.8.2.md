@@ -33,5 +33,7 @@
   - (VMD2.25) Medbots now show the "Preview" button on the Augmentations screen to see the aug upgrade tree for installable augs.
   - (GMDX) Lasers in Smuggler's Lair (Missions 2, 4, 8) can no longer be triggered multiple times to close the bot door again.
   - (GMDXv9) It is no longer possible to walk through the locked grate on the storefront next to the flower shop in the Wan Chai Market (Mission 6).
+  - Some crates and barrels in some maps will no longer sit on land but bob around as though they are floating in the water.  This was seen most often in Warehouse (Mission 2), but could also occur in the NYC sewers (Mission 2 and 8), or Vandenberg Command (Mission 12).
+  - Randomizer-added switches that were placed in the water will no longer bob around as though they are floating in the water.
 
 </details>

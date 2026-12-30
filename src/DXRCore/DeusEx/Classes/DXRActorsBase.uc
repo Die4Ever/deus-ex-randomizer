@@ -1594,7 +1594,8 @@ static function #var(DeusExPrefix)Decoration _AddSwitch(Actor a, vector loc, rot
 {
     local #var(prefix)Switch2 s;
     s = #var(prefix)Switch2(_AddActor(a, class'#var(prefix)Switch2', loc, rotate));
-    s.Buoyancy = 0;
+    s.Buoyancy = 0; //This technically doesn't matter, since I guess ZoneChange has already run during the spawn process
+    s.bFloating = False; //The button is attached to the wall, so it can't be floating!
     s.Event = Event;
     s.FamiliarName=description;
     s.UnfamiliarName=description;

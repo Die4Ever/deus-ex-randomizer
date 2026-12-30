@@ -221,6 +221,7 @@ function PreFirstEntry()
     FixShowers();
     MakeRobotWeaponsNative();
     FixWeaponEnviroEffective();
+    RemoveUnneccesaryFloating();
 #ifdef gmdx
     FixGMDXObjects();
 #endif
@@ -1676,6 +1677,24 @@ function FixWeaponEnviroEffective()
                 dxw.EnviroEffective = dxw.Default.EnviroEffective;
                 break;
         }
+    }
+}
+
+// Vanilla (and GMDX, and Revision) have some random things that have
+// bFloating set that don't need it.  As far as I can tell, these are
+// all Containers, notably on Warehouse with a Trashbag and CrateBreakableMedGeneral
+// that just kind of end up sitting somewhere bobbing around.  There are *some*
+// things with explicitly set bFloating that should still have it, notably the minisubs
+// in Sub Base/Oceanlab.  For simplicity, just do this on Containers.
+function RemoveUnneccesaryFloating()
+{
+    local #var(prefix)Containers c;
+
+    foreach AllActors(class'#var(prefix)Containers',c){
+        if (c.bFloating==false) continue;
+        if (c.Default.bFloating==true) continue;
+        if (c.Region.Zone.bWaterZone==true) continue;
+        c.bFloating=false;
     }
 }
 
