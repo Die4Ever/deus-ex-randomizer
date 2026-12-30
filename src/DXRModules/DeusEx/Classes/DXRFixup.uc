@@ -1032,7 +1032,6 @@ function FixUNATCOJailCells(int missionNum)
     local Vector max1,min1,max2,min2, intmin, intmax;
 
     RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
-    player().ClientMessage("Fixing UNATCO Jail Cells, Mission "$missionNum);
 
     if (RevisionMaps){
         //Cell 1 is the one that doesn't have the interrogation
