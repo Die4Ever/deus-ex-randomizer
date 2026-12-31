@@ -1344,7 +1344,37 @@ exec function po()
 //fast version of EditActor class=classname
 exec function ea(Name ClassName)
 {
-    ConsoleCommand("editactor class=" $ ClassName);
+    local string cmd;
+    local Actor target;
+    local Vector HitLocation, HitNormal, StartTrace, EndTrace;
+
+    cmd = "editactor";
+    if (ClassName!=''){
+       cmd = cmd $" class=" $ ClassName;
+    } else {
+        if (FrobTarget!=None){
+            //"Launch" and "DeusExeModern" support this option, so give it a shot at least
+
+            target = FrobTarget;
+        } else {
+            //Trace forward and try that
+            StartTrace = Location;
+            EndTrace = StartTrace + (Vector(ViewRotation) * 10000);
+
+            // adjust for the eye height
+            StartTrace.Z += BaseEyeHeight;
+            EndTrace.Z += BaseEyeHeight;
+
+            target = Trace(HitLocation, HitNormal, EndTrace, StartTrace,True);
+
+            if (target==None){
+                target=Self;
+            }
+        }
+
+        cmd = cmd $" Name="$target.name;
+    }
+    ConsoleCommand(cmd);
 }
 
 exec function MoveClass(Name ClassName, int x, int y, int z)

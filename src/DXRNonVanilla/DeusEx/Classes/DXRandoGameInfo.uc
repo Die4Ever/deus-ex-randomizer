@@ -285,6 +285,45 @@ exec function ForceCC(string effect)
     }
 }
 
+//fast version of EditActor class=classname
+exec function ea(Name ClassName)
+{
+    local string cmd;
+    local Actor target;
+    local Vector HitLocation, HitNormal, StartTrace, EndTrace;
+    local #var(PlayerPawn) p;
+
+    foreach AllActors(class'#var(PlayerPawn)',p){break;}
+
+    cmd = "editactor";
+    if (ClassName!=''){
+       cmd = cmd $" class=" $ ClassName;
+    } else {
+        if (p.FrobTarget!=None){
+            //"Launch" and "DeusExeModern" support this option, so give it a shot at least
+
+            target = p.FrobTarget;
+        } else {
+            //Trace forward and try that
+            StartTrace = p.Location;
+            EndTrace = StartTrace + (Vector(p.ViewRotation) * 10000);
+
+            // adjust for the eye height
+            StartTrace.Z += p.BaseEyeHeight;
+            EndTrace.Z += p.BaseEyeHeight;
+
+            target = Trace(HitLocation, HitNormal, EndTrace, StartTrace,True);
+
+            if (target==None){
+                target=p;
+            }
+        }
+
+        cmd = cmd $" Name="$target.name;
+    }
+    p.ConsoleCommand(cmd);
+}
+
 exec function CheatsOn()
 {
     SetCheatsState(true);
