@@ -3,6 +3,12 @@ class DXRFixupM05 extends DXRFixup;
 function CheckConfig()
 {
     local int i;
+    local bool RevisionMaps;
+    local int RevMapsVersion;
+
+    RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
+
     //#region Add Datacubes
     switch(dxr.localURL) {
     case "05_NYC_UNATCOMJ12lab":
@@ -14,7 +20,12 @@ function CheckConfig()
 
     case "05_NYC_UNATCOHQ":
         add_datacubes[i].text = "Note to self:|nUsername: JCD|nPassword: bionicman ";
-        add_datacubes[i].Location = vect(-210,1290,290); //JC's Desk
+        if (!RevisionMaps || RevMapsVersion < 2){
+            add_datacubes[i].Location = vect(-210,1290,290); //JC's Desk
+        } else {
+            //RevMapsVersion=2 is Echelon maps
+            add_datacubes[i].Location = vect(-475,1200,290); //JC's Desk, Echelon maps have a different JC office location
+        }
         add_datacubes[i].plaintextTag = "JCCompPassword";
         i++;
         break;

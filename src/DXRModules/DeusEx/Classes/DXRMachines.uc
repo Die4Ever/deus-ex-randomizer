@@ -656,20 +656,27 @@ function DestroyMedbotDoors()
 {
     local #var(DeusExPrefix)Mover m;
     local bool GMDXMaps;
+    local int RevMapsVersion;
+    local name door1,door2;
 
     switch(dxr.localURL) {
     case "01_NYC_UNATCOISLAND":
         GMDXMaps = class'DXRMapVariants'.static.IsGMDXMaps(player());
+        RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
+
+        door1='DeusExMover2'; //All map sets so far use DeusExMover2 for the box near the North dock
+        if (GMDXMaps){
+            door2='DeusExMover19'; //The box near HQ
+        } else {
+            if (RevMapsVersion!=2){ //Vanilla maps or original Revision maps
+                door2='DeusExMover0'; //The box near HQ
+            }
+            //"Echelon" Revision maps (version 2) leave the door off the box near HQ and it's empty
+        }
+
         foreach AllActors(class'#var(DeusExPrefix)Mover', m) {
-            if (!GMDXMaps){
-                if(m.name == 'DeusExMover0' || m.name == 'DeusExMover2') {
-                    DestroyMover(m);
-                }
-            } else {
-                //Different names for the movers in GMDX
-                if(m.name == 'DeusExMover19' || m.name == 'DeusExMover2') {
-                    DestroyMover(m);
-                }
+            if(m.name == door1 || m.name == door2) {
+                DestroyMover(m);
             }
         }
         break;

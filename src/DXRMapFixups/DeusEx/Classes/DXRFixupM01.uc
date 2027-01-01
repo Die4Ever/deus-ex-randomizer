@@ -7,11 +7,21 @@ function PostFirstEntryMapFixes()
 {
     local DeusExMover m;
     local BlockPlayer bp;
+    local bool RevisionMaps;
+    local int RevMapsVersion;
+
+    RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
 
     switch(dxr.localURL) {
     case "01_NYC_UNATCOISLAND":
         if(class'MenuChoice_BalanceMaps'.static.MinorEnabled()) {
-            AddBox(class'#var(prefix)CrateUnbreakableSmall', vectm(6720.866211, -3346.700684, -445.899597));// electrical hut
+            if (!RevisionMaps || RevMapsVersion<2){
+                AddBox(class'#var(prefix)CrateUnbreakableSmall', vectm(6720.866211, -3346.700684, -445.899597));// electrical hut
+            } else {
+                //Echelon maps move where the bunker is, but the same potential issue exists
+                AddBox(class'#var(prefix)CrateUnbreakableSmall', vectm(4530,-930,-445));// electrical bunker, now under the statue
+            }
         }
 
         if(class'MenuChoice_FixGlitches'.default.enabled && class'MenuChoice_BalanceMaps'.static.MinorEnabled()) { // GLITCHFIX-13
@@ -64,6 +74,8 @@ function PreFirstEntryMapFixes()
     local SpecialCaseTrigger sct;
 #endif
     local bool VanillaMaps;
+    local bool RevisionMaps;
+    local int RevMapsVersion;
 #ifdef injections
     local #var(prefix)Newspaper np;
     local class<#var(prefix)Newspaper> npClass;
@@ -76,6 +88,9 @@ function PreFirstEntryMapFixes()
 #endif
 
     VanillaMaps = class'DXRMapVariants'.static.IsVanillaMaps(player());
+    RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
+
 
     switch(dxr.localURL) {
     //#region UNATCO Island
@@ -94,8 +109,13 @@ function PreFirstEntryMapFixes()
         }
 
         //Move this Joe Greene article from inside HQ to outside on the island
-        npClass.static.SpawnInfoDevice(self,class'#var(prefix)NewspaperOpen',vectm(7297,-3204.5,-373),rotm(0,0,0,0),'01_Newspaper06');//Forklift in bunker
-        npClass.static.SpawnInfoDevice(self,class'#var(prefix)NewspaperOpen',vectm(3163,-1298,-207),rotm(0,0,0,0),'01_Newspaper06');//Backroom near jail
+        if (VanillaMaps || RevMapsVersion < 2) { //Original maps or first version of Revision Maps
+            npClass.static.SpawnInfoDevice(self,class'#var(prefix)NewspaperOpen',vectm(7297,-3204.5,-373),rotm(0,0,0,0),'01_Newspaper06');//Forklift in bunker
+            npClass.static.SpawnInfoDevice(self,class'#var(prefix)NewspaperOpen',vectm(3163,-1298,-207),rotm(0,0,0,0),'01_Newspaper06');//Backroom near jail
+        } else if (RevMapsVersion==2) { //Echelon maps
+            npClass.static.SpawnInfoDevice(self,class'#var(prefix)NewspaperOpen',vectm(4665,-1485,-380),rotm(0,0,0,0),'01_Newspaper06');//Forklift in bunker
+            npClass.static.SpawnInfoDevice(self,class'#var(prefix)NewspaperOpen',vectm(3190,-1620,-172),rotm(0,0,0,0),'01_Newspaper06');//Backroom near jail
+        }
 
         foreach AllActors(class'#var(prefix)MapExit',exit){break;}
         foreach AllActors(class'#var(prefix)NYPoliceBoat',b) {
@@ -183,39 +203,77 @@ function PreFirstEntryMapFixes()
             }
         }
 
-        Spawn(class'PlaceholderItem',,, vectm(2378.5,-10810.9,-857)); //Sunken Ship
-        Spawn(class'PlaceholderItem',,, vectm(2436,-10709.4,-857)); //Sunken Ship
-        Spawn(class'PlaceholderContainer',,, vectm(1376,-9952.5,-271)); //Harley's house
-        Spawn(class'PlaceholderItem',,, vectm(2702.5,-7721.7,-229)); //On boxes near Harley
-        Spawn(class'PlaceholderItem',,, vectm(2373,-5003,-69)); //Boxes near ramp to Harley
-        Spawn(class'PlaceholderItem',,, vectm(-2962.8,-1355,-53)); //Boxes near front of Statue
-        Spawn(class'PlaceholderItem',,, vectm(-2838.7,1359.7,-53)); //Boxes near UNATCO HQ
-        Spawn(class'PlaceholderItem',,, vectm(-4433.66,3103.38,-65)); //Concrete gate support at UNATCO HQ
-        Spawn(class'PlaceholderItem',,, vectm(-4834.4,3667,-105)); //Bench in front of UNATCO
-        Spawn(class'PlaceholderItem',,, vectm(-2991,5328.5,-131)); //Medbot crate near starting dock
-        Spawn(class'PlaceholderItem',,, vectm(7670,737.7,-120)); //Medbot crate near Harley
-        Spawn(class'PlaceholderItem',,, vectm(8981,26.9,-64)); //Boxes out front of bunker
-        Spawn(class'PlaceholderItem',,, vectm(1750.75,275.7,-117.7)); //Near display of Statue torch
-        Spawn(class'PlaceholderItem',,, vectm(5830.8,-344,539)); //Near statue head
+        if (VanillaMaps || RevMapsVersion < 2) { //Original maps or first version of Revision Maps
+            Spawn(class'PlaceholderItem',,, vectm(2378.5,-10810.9,-857)); //Sunken Ship
+            Spawn(class'PlaceholderItem',,, vectm(2436,-10709.4,-857)); //Sunken Ship
+            Spawn(class'PlaceholderContainer',,, vectm(1376,-9952.5,-271)); //Harley's house
+            Spawn(class'PlaceholderItem',,, vectm(2702.5,-7721.7,-229)); //On boxes near Harley
+            Spawn(class'PlaceholderItem',,, vectm(2373,-5003,-69)); //Boxes near ramp to Harley
+            Spawn(class'PlaceholderItem',,, vectm(-2962.8,-1355,-53)); //Boxes near front of Statue
+            Spawn(class'PlaceholderItem',,, vectm(-2838.7,1359.7,-53)); //Boxes near UNATCO HQ
+            Spawn(class'PlaceholderItem',,, vectm(-4433.66,3103.38,-65)); //Concrete gate support at UNATCO HQ
+            Spawn(class'PlaceholderItem',,, vectm(-4834.4,3667,-105)); //Bench in front of UNATCO
+            Spawn(class'PlaceholderItem',,, vectm(-2991,5328.5,-131)); //Medbot crate near starting dock
+            Spawn(class'PlaceholderItem',,, vectm(7670,737.7,-120)); //Medbot crate near Harley
+            Spawn(class'PlaceholderItem',,, vectm(8981,26.9,-64)); //Boxes out front of bunker
+            Spawn(class'PlaceholderItem',,, vectm(1750.75,275.7,-117.7)); //Near display of Statue torch
+            Spawn(class'PlaceholderItem',,, vectm(5830.8,-344,539)); //Near statue head
 
-        class'PlaceholderEnemy'.static.Create(self,vectm(-2374,543,-92), 17272, 'Standing');
-        class'PlaceholderEnemy'.static.Create(self,vectm(-1211,198,-92), 25408, 'Standing');
-        class'PlaceholderEnemy'.static.Create(self,vectm(-1843,5063,-96));
-        class'PlaceholderEnemy'.static.Create(self,vectm(-3020,1878,-96));
-        class'PlaceholderEnemy'.static.Create(self,vectm(86,3088,-96));
-        class'PlaceholderEnemy'.static.Create(self,vectm(2879,4083,-96));
-        class'PlaceholderEnemy'.static.Create(self,vectm(6500,4609,-92));
-        class'PlaceholderEnemy'.static.Create(self,vectm(9398,2403,-92));
-        class'PlaceholderEnemy'.static.Create(self,vectm(7705,-2019,79));
-        class'PlaceholderEnemy'.static.Create(self,vectm(6618,-1526,320));
-        class'PlaceholderEnemy'.static.Create(self,vectm(2842,-3539,-96));
-        class'PlaceholderEnemy'.static.Create(self,vectm(-1713,-5775,-92));
-        class'PlaceholderEnemy'.static.Create(self,vectm(1402,56,800));
-        class'PlaceholderEnemy'.static.Create(self,vectm(2231,985,1088));
-        class'PlaceholderEnemy'.static.Create(self,vectm(3777,-689,1088));
-        class'PlaceholderEnemy'.static.Create(self,vectm(4111,3260,512));
-        class'PlaceholderEnemy'.static.Create(self,vectm(-229,1438,512));
-        class'PlaceholderEnemy'.static.Create(self,vectm(2766,317,2528), 0, 'Standing');
+            class'PlaceholderEnemy'.static.Create(self,vectm(-2374,543,-92), 17272, 'Standing'); //Next to hut, facing south dock
+            class'PlaceholderEnemy'.static.Create(self,vectm(-1211,198,-92), 25408, 'Standing'); //Boxes between hut and statue front door
+            class'PlaceholderEnemy'.static.Create(self,vectm(-1843,5063,-96)); //Corner near top of south dock
+            class'PlaceholderEnemy'.static.Create(self,vectm(-3020,1878,-96)); //boxes next door to UNATCO HQ
+            class'PlaceholderEnemy'.static.Create(self,vectm(86,3088,-96)); //diagonal path to right of statue front door
+            class'PlaceholderEnemy'.static.Create(self,vectm(2879,4083,-96)); //Southeast of statue
+            class'PlaceholderEnemy'.static.Create(self,vectm(6500,4609,-92)); //Eastish of statue
+            class'PlaceholderEnemy'.static.Create(self,vectm(9398,2403,-92)); //ENE-ish of statue
+            class'PlaceholderEnemy'.static.Create(self,vectm(7705,-2019,79)); //Top of bunker
+            class'PlaceholderEnemy'.static.Create(self,vectm(6618,-1526,320)); //On top of boxes next to bunker
+            class'PlaceholderEnemy'.static.Create(self,vectm(2842,-3539,-96)); //Near North dock
+            class'PlaceholderEnemy'.static.Create(self,vectm(-1713,-5775,-92)); //Northwest of statue
+            class'PlaceholderEnemy'.static.Create(self,vectm(1402,56,800)); //Base of statue, west side
+            class'PlaceholderEnemy'.static.Create(self,vectm(2231,985,1088)); //Top of Base of statue, southwest side
+            class'PlaceholderEnemy'.static.Create(self,vectm(3777,-689,1088)); //Top of Base of statue, northeast side
+            class'PlaceholderEnemy'.static.Create(self,vectm(4111,3260,512)); //Base of statue, Southeast corner
+            class'PlaceholderEnemy'.static.Create(self,vectm(-229,1438,512)); //Base of statue, west side
+            class'PlaceholderEnemy'.static.Create(self,vectm(2766,317,2528), 0, 'Standing'); //Top of statue, near Leo
+
+        } else {
+            Spawn(class'PlaceholderItem',,, vectm(2378.5,-10810.9,-857)); //Sunken Ship
+            Spawn(class'PlaceholderItem',,, vectm(2436,-10709.4,-857)); //Sunken Ship
+            Spawn(class'PlaceholderContainer',,, vectm(1376,-9952.5,-271)); //Harley's house
+            Spawn(class'PlaceholderItem',,, vectm(2702.5,-7721.7,-229)); //On boxes near Harley
+            Spawn(class'PlaceholderItem',,, vectm(1150,-5980,-98)); //Bench near ramp to Harley
+            Spawn(class'PlaceholderItem',,, vectm(-2690,-1060,-86)); //Box near front of Statue
+            Spawn(class'PlaceholderItem',,, vectm(-2838.7,1359.7,-53)); //Boxes near UNATCO HQ
+            Spawn(class'PlaceholderItem',,, vectm(-4433.66,3103.38,-65)); //Concrete gate support at UNATCO HQ
+            Spawn(class'PlaceholderItem',,, vectm(-5100,3880,-52)); //Box in front of UNATCO
+            Spawn(class'PlaceholderItem',,, vectm(-3000,5225,-130)); //Medbot crate near starting dock
+            Spawn(class'PlaceholderItem',,, vectm(3210,4000,-100)); //Other crate kind of near Harley
+            Spawn(class'PlaceholderItem',,, vectm(8940,-25,-95)); //Benches out front of bunker
+            Spawn(class'PlaceholderItem',,, vectm(825,790,-70)); //Boxes near display of Statue torch
+            Spawn(class'PlaceholderItem',,, vectm(5830.8,-344,539)); //Near statue head
+
+            class'PlaceholderEnemy'.static.Create(self,vectm(-2374,543,-92), 17272, 'Standing'); //Next to hut, facing south dock
+            class'PlaceholderEnemy'.static.Create(self,vectm(-1211,198,-92), 25408, 'Standing'); //Boxes between hut and statue front door
+            class'PlaceholderEnemy'.static.Create(self,vectm(-1125,5705,-89)); //Corner near top of south dock
+            class'PlaceholderEnemy'.static.Create(self,vectm(-3020,1878,-96)); //boxes next door to UNATCO HQ
+            class'PlaceholderEnemy'.static.Create(self,vectm(86,3088,-96)); //diagonal path to right of statue front door
+            class'PlaceholderEnemy'.static.Create(self,vectm(2879,4083,-96)); //Southeast of statue
+            class'PlaceholderEnemy'.static.Create(self,vectm(6500,4609,-92)); //Eastish of statue
+            class'PlaceholderEnemy'.static.Create(self,vectm(7983,2272,-89)); //ENE-ish of statue, near bench
+            class'PlaceholderEnemy'.static.Create(self,vectm(5989,-1590,147)); //Top of bunker
+            class'PlaceholderEnemy'.static.Create(self,vectm(6592,-2548,50)); //On top of boxes next to bunker
+            class'PlaceholderEnemy'.static.Create(self,vectm(2842,-3539,-96)); //Near North dock
+            class'PlaceholderEnemy'.static.Create(self,vectm(-1713,-5775,-92)); //Northwest of statue
+            class'PlaceholderEnemy'.static.Create(self,vectm(1402,56,800)); //Base of statue, west side
+            class'PlaceholderEnemy'.static.Create(self,vectm(2231,985,1088)); //Top of Base of statue, southwest side
+            class'PlaceholderEnemy'.static.Create(self,vectm(3777,-689,1088)); //Top of Base of statue, northeast side
+            class'PlaceholderEnemy'.static.Create(self,vectm(4111,3260,512)); //Base of statue, Southeast corner
+            class'PlaceholderEnemy'.static.Create(self,vectm(-229,1438,512)); //Base of statue, west side
+            class'PlaceholderEnemy'.static.Create(self,vectm(2766,317,2528), 0, 'Standing'); //Top of statue, near Leo
+        }
+
         break;
     //#endregion
 
