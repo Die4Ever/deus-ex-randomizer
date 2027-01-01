@@ -1,7 +1,7 @@
 ## Major Changes
   - (GMDX v9) Randomizer will now use its own executable, GMDXv9Randomizer.exe, instead of the normal GMDX launch shortcut.  Make sure to use the new executable instead of the old one (or start fresh with a new GMDX install!)
   - (Revision) Support for new "Echelon" maps in progress
-    - Goal randomization on Liberty Island (Mission 1)
+    - Goal randomization in Mission 1 and 5
 
 ## Minor Changes
 
@@ -37,5 +37,6 @@
   - (GMDXv9) It is no longer possible to walk through the locked grate on the storefront next to the flower shop in the Wan Chai Market (Mission 6).
   - Some crates and barrels in some maps will no longer sit on land but bob around as though they are floating in the water.  This was seen most often in Warehouse (Mission 2), but could also occur in the NYC sewers (Mission 2 and 8), or Vandenberg Command (Mission 12).
   - Randomizer-added switches that were placed in the water will no longer bob around as though they are floating in the water.
+  - (Revision) Location of security camera showing Paul's location in the MJ12 Lab (Mission 5) when he's in the armory is now adjusted so it can actually see him.
 
 </details>

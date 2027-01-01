@@ -95,6 +95,9 @@ function int InitGoals(int mission, string map)
 function int InitGoalsRev(int mission, string map)
 {
     local int goal, loc, pArm,pSurg,pPit,pRobot,  eArm,eSurg;
+    local int RevMapsVersion;
+
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
 
     switch(map) {
     case "05_NYC_UNATCOMJ12LAB":
@@ -105,7 +108,7 @@ function int InitGoalsRev(int mission, string map)
         AddGoalActor(goal, 4, 'SkillAwardTrigger4', PHYS_None);
 
         pArm = AddGoalLocation("05_NYC_UNATCOMJ12LAB", "Armory", NORMAL_GOAL, vect(-8548.773438, 1074.370850, -20.860909), rot(0, 0, 0));
-        AddActorLocation(pArm, 3, vect(-8162.683594, 1194.161621, 276.902924), rot(-6000, 36000, 0));
+        AddActorLocation(pArm, 3, vect(-8130,1250,145), rot(-3000, 37000, 0));
 
         pSurg = AddGoalLocation("05_NYC_UNATCOMJ12LAB", "Surgery Ward", NORMAL_GOAL | VANILLA_GOAL, vect(2281.708008, -617.352478, -224.400238), rot(0,35984,0));
         AddActorLocation(pSurg, 1, vect(2177.405273, -552.487671, -200.899811), rot(0, 16944, 0));
@@ -141,27 +144,49 @@ function int InitGoalsRev(int mission, string map)
         AddGoal("05_NYC_UNATCOHQ", "Alex Jacobson", NORMAL_GOAL, 'AlexJacobson0', PHYS_Falling);
         AddGoal("05_NYC_UNATCOHQ", "Jaime Reyes", NORMAL_GOAL, 'JaimeReyes0', PHYS_Falling);
 
-        AddGoalLocation("05_NYC_UNATCOHQ", "Jail", NORMAL_GOAL, vect(-2198,-971,-16), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Bathroom", NORMAL_GOAL, vect(110, 335, 40), rot(0, 32768, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Manderley's Bathroom", NORMAL_GOAL, vect(1156,-123,314), rot(0, 16384, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Break Room", NORMAL_GOAL, vect(592,1411,428), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "West Office", NORMAL_GOAL, vect(-666.268066, -460.813965, 463.598083), rot(0, 9000, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Computer Ops", NORMAL_GOAL | VANILLA_GOAL, vect(2001.611206,-801.088379,-16.225000), rot(0,23776,0));
+        if (RevMapsVersion==1){//Original Revision Maps
+            AddGoalLocation("05_NYC_UNATCOHQ", "Jail", NORMAL_GOAL, vect(-2198,-971,-16), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Bathroom", NORMAL_GOAL, vect(110, 335, 40), rot(0, 32768, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Manderley's Bathroom", NORMAL_GOAL, vect(1156,-123,314), rot(0, 16384, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Break Room", NORMAL_GOAL, vect(592,1411,428), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "West Office", NORMAL_GOAL, vect(-666.268066, -460.813965, 463.598083), rot(0, 9000, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Computer Ops", NORMAL_GOAL | VANILLA_GOAL, vect(2001.611206,-801.088379,-16.225000), rot(0,23776,0));
+        } else if (RevMapsVersion==2){//Echelon
+            AddGoalLocation("05_NYC_UNATCOHQ", "Jail", NORMAL_GOAL, vect(-1800,-1200,-16), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Bathroom", NORMAL_GOAL, vect(90,353, 40), rot(0, 32768, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Manderley's Bathroom", NORMAL_GOAL, vect(935,-142,288), rot(0, 16384, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Break Room", NORMAL_GOAL, vect(-191,2056,337), rot(0, 49000, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "West Office", NORMAL_GOAL | SITTING_GOAL, vect(-628,-605,465), rot(0, 15790, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Intelligence Analysis", NORMAL_GOAL | VANILLA_GOAL, vect(2034.25,-389.95,-13.95), rot(0,2231,0)); //Computer Ops now has an "Intelligence Analysis" sign under Alex's name
+        }
 
         // could've left the actor name blank, but this will make them easier to find with legend
         AddGoal("05_NYC_UNATCOHQ", "Anna's Killphrase 1", GOAL_TYPE1, 'FlagTrigger0', PHYS_Falling);
         AddGoal("05_NYC_UNATCOHQ", "Anna's Killphrase 2", GOAL_TYPE1, 'FlagTrigger1', PHYS_Falling);
 
-        AddGoalLocation("05_NYC_UNATCOHQ", "Manderley's Computer", GOAL_TYPE1 | VANILLA_GOAL, vect(1151.788208,145.233704,327.445404), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Anna's Computer", GOAL_TYPE1 | VANILLA_GOAL, vect(-640.761169,1259.560181,291.215088), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Gunther's Computer", GOAL_TYPE1 | VANILLA_GOAL, vect(-659.200012,754.311157,291.444000), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Sam's Computer", GOAL_TYPE1, vect(924.204590,-1000.484375,-9.348007), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Alex's Computer", GOAL_TYPE1, vect(2365.178711,-747.500488,-84.667282), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Jaime's Computer", GOAL_TYPE1, vect(1000.666504,1033.376709,-10.500046), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Janice's Computer", GOAL_TYPE1, vect(102.770264,395.777710,296.648743), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "JC's Computer", GOAL_TYPE1, vect(-190.257980,1295.428711,291.458160), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Jail Computer", GOAL_TYPE1, vect(-1179.331055,-1115.923462,-11.673233), rot(0, 0, 0));
-        AddGoalLocation("05_NYC_UNATCOHQ", "Conference Room Computer", GOAL_TYPE1, vect(32.709930,878.123413,291.501068), rot(0, 0, 0));
+        if (RevMapsVersion==1){//Original Revision Maps
+            AddGoalLocation("05_NYC_UNATCOHQ", "Manderley's Computer", GOAL_TYPE1 | VANILLA_GOAL, vect(1151.788208,145.233704,327.445404), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Anna's Computer", GOAL_TYPE1 | VANILLA_GOAL, vect(-640.761169,1259.560181,291.215088), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Gunther's Computer", GOAL_TYPE1 | VANILLA_GOAL, vect(-659.200012,754.311157,291.444000), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Sam's Computer", GOAL_TYPE1, vect(924.204590,-1000.484375,-9.348007), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Alex's Computer", GOAL_TYPE1, vect(2365.178711,-747.500488,-84.667282), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Jaime's Computer", GOAL_TYPE1, vect(1000.666504,1033.376709,-10.500046), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Janice's Computer", GOAL_TYPE1, vect(102.770264,395.777710,296.648743), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "JC's Computer", GOAL_TYPE1, vect(-190.257980,1295.428711,291.458160), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Jail Computer", GOAL_TYPE1, vect(-1179.331055,-1115.923462,-11.673233), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Conference Room Computer", GOAL_TYPE1, vect(32.709930,878.123413,291.501068), rot(0, 0, 0));
+        } else if (RevMapsVersion==2) {
+            AddGoalLocation("05_NYC_UNATCOHQ", "Manderley's Computer", GOAL_TYPE1 | VANILLA_GOAL, vect(928,396,299), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Anna's Computer", GOAL_TYPE1 | VANILLA_GOAL, vect(-1070,930,292), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Gunther's Computer", GOAL_TYPE1 | VANILLA_GOAL, vect(-983,-27,292), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Sam's Computer", GOAL_TYPE1, vect(1075,-1307,-9), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Alex's Computer", GOAL_TYPE1, vect(1128,-637,-13), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Jaime's Computer", GOAL_TYPE1, vect(947,1053,-11), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Janice's Computer", GOAL_TYPE1, vect(176,410,291), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "JC's Computer", GOAL_TYPE1, vect(-368,1207,292), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Jail Computer", GOAL_TYPE1, vect(-606,-1259,-10), rot(0, 0, 0));
+            AddGoalLocation("05_NYC_UNATCOHQ", "Conference Room Computer", GOAL_TYPE1, vect(270,820,290), rot(0, 0, 0));
+        }
 
         return 52;
 
@@ -176,8 +201,11 @@ function AfterShuffleGoals(int goalsToLocations[32])
     local string dctext;
     local PaulDentonCarcass paulbody;
     local bool RevisionMaps;
+    local int RevMapsVersion;
+    local Vector cubeLoc;
 
     RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
 
     //Only do this on mission 5 UNATCO HQ
     if (dxr.localURL == "05_NYC_UNATCOHQ"){
@@ -200,10 +228,15 @@ function AfterShuffleGoals(int goalsToLocations[32])
         dctext = dctext $ "|n|nBoth using the DEMIURGE username. JC will never find them!";
 
         if (RevisionMaps){
-            SpawnDatacubePlaintext(vectm(1130.502441,195.451401,321.369446), rotm(0,0,0,0), dctext, "ManderleyKillphraseHint", true);
+            if (RevMapsVersion==1){
+                cubeLoc = vectm(1130.502441,195.451401,321.369446);
+            } else if (RevMapsVersion==2) {
+                cubeLoc = vectm(840,400,295);
+            }
         } else {
-            SpawnDatacubePlaintext(vectm(243.288742, -104.183029, 289.368256), rotm(0,0,0,0), dctext, "ManderleyKillphraseHint", true);
+           cubeLoc = vectm(243.288742, -104.183029, 289.368256);
         }
+        SpawnDatacubePlaintext(cubeLoc, rotm(0,0,0,0), dctext, "ManderleyKillphraseHint", true);
 
     } else if (dxr.localURL == "05_NYC_UNATCOMJ12LAB" && #defined(revision)){
         //For some reason shuffling Paul's body stops it from being destroyed by the mission script
@@ -222,9 +255,12 @@ function PreFirstEntryMapFixes()
     local #var(prefix)DataLinkTrigger  dlt;
     local #var(prefix)SkillAwardTrigger sat;
     local int i, compRotOffset;
+    local vector compLoc;
     local bool RevisionMaps;
+    local int RevMapsVersion;
 
     RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
     compRotOffset = GetRotationOffset(class'#var(prefix)ComputerPersonal');
 
     if( dxr.localURL ~= "05_NYC_UNATCOHQ" ) {
@@ -237,10 +273,15 @@ function PreFirstEntryMapFixes()
 
         // conference room computer
         if (RevisionMaps){
-            cp = Spawn(class'#var(prefix)ComputerPersonal',, 'DXRMissions', vectm(32.709930,878.123413,291.501068), rotm(0,0,0, compRotOffset));
+            if (RevMapsVersion==1){
+                compLoc = vectm(32.709930,878.123413,291.501068);
+            } else if (RevMapsVersion==2) {
+                compLoc = vectm(270,820,290);
+            }
         } else {
-            cp = Spawn(class'#var(prefix)ComputerPersonal',, 'DXRMissions', vectm(79.009933, 863.868042, 296.502075), rotm(0,0,0, compRotOffset));
+            compLoc = vectm(79.009933, 863.868042, 296.502075);
         }
+        cp = Spawn(class'#var(prefix)ComputerPersonal',, 'DXRMissions', compLoc, rotm(0,0,0, compRotOffset));
         cp.UserList[0].userName = "KLloyd";
         cp.UserList[0].Password = "squishy";
 
