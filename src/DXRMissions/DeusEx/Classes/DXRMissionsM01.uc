@@ -83,9 +83,11 @@ function int InitGoalsRev(int mission, string map)
 {
     local int leo, unatco, pauldock, harleydock, electric, hut, jail, top, topofbase;
     local int boat_pauldock, boat_harleydock, boat_top, boat_hut;
+    local int RevMapsVersion;
     local bool bMemes;
 
     bMemes = (dxr.flags.settings.goals != 200);
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
 
     leo = AddGoal("01_NYC_UNATCOISLAND", "Terrorist Commander", NORMAL_GOAL, 'TerroristCommander0', PHYS_Falling);
     AddGoalActor(leo, 1, 'DataLinkTrigger12', PHYS_None);
@@ -93,7 +95,12 @@ function int InitGoalsRev(int mission, string map)
 
     AddGoal("01_NYC_UNATCOISLAND", "Police Boat", GOAL_TYPE1, 'NYPoliceBoat0', PHYS_None);
 
-    unatco = AddGoalLocation("01_NYC_UNATCOISLAND", "UNATCO HQ", START_LOCATION, vect(-6146.002930, 1748.501709, -87.000000), rot(0, 0, 0));
+    if (RevMapsVersion==1){ //Original Revision
+        unatco = AddGoalLocation("01_NYC_UNATCOISLAND", "UNATCO HQ", START_LOCATION, vect(-6146.002930, 1748.501709, -87.000000), rot(0, 0, 0));
+    } else if (RevMapsVersion==2){ //"Echelon" Revision
+        unatco = AddGoalLocation("01_NYC_UNATCOISLAND", "UNATCO HQ", START_LOCATION, vect(-6664,1556,-96), rot(0, 6500, 0));
+    }
+
     if(bMemes) {
         pauldock = AddGoalLocation("01_NYC_UNATCOISLAND", "South Dock", NORMAL_GOAL | VANILLA_START, vect(-4728.569824, 9358.811523, -280.674988), rot(0, -7040, 0));
         jail = AddGoalLocation("01_NYC_UNATCOISLAND", "Jail", NORMAL_GOAL | START_LOCATION, vect(2127.692139, -1774.869141, -149.140366), rot(0, -16159, 0));
@@ -101,8 +108,14 @@ function int InitGoalsRev(int mission, string map)
         pauldock = AddGoalLocation("01_NYC_UNATCOISLAND", "South Dock", VANILLA_START, vect(-4728.569824, 9358.811523, -280.674988), rot(0, -7040, 0));
         jail = AddGoalLocation("01_NYC_UNATCOISLAND", "Jail", START_LOCATION, vect(2127.692139, -1774.869141, -149.140366), rot(0, -16159, 0));
     }
-    hut = AddGoalLocation("01_NYC_UNATCOISLAND", "Hut", NORMAL_GOAL, vect(-2404,177,-83), rot(0, 30472, 0));
-    electric = AddGoalLocation("01_NYC_UNATCOISLAND", "Electric Bunker", NORMAL_GOAL | START_LOCATION, vect(6552.227539, -3246.095703, -447.438049), rot(0, 0, 0));
+
+    if (RevMapsVersion==1){ //Original Revision
+        hut = AddGoalLocation("01_NYC_UNATCOISLAND", "Hut", NORMAL_GOAL, vect(-2404,177,-83), rot(0, 30472, 0));
+        electric = AddGoalLocation("01_NYC_UNATCOISLAND", "Electric Bunker", NORMAL_GOAL | START_LOCATION, vect(6552.227539, -3246.095703, -447.438049), rot(0, 0, 0));
+    } else if (RevMapsVersion==2){ //"Echelon" Revision
+        hut = AddGoalLocation("01_NYC_UNATCOISLAND", "Hut", NORMAL_GOAL, vect(-2404,94,-83), rot(0, 30472, 0));
+        electric = AddGoalLocation("01_NYC_UNATCOISLAND", "Electric Bunker", NORMAL_GOAL | START_LOCATION, vect(4573.8,-70,-416), rot(0, 49808, 0));
+    }
     topofbase = AddGoalLocation("01_NYC_UNATCOISLAND", "Top of the Base", NORMAL_GOAL, vect(2980.058105, -670, 1090), rot(0, -16384, 0));  //Overlooking the North Dock
     top = AddGoalLocation("01_NYC_UNATCOISLAND", "Top of the Statue", NORMAL_GOAL | VANILLA_GOAL | START_LOCATION, vect(2931.230957, 27.495235, 2527.800049), rot(0, 14832, 0));
     harleydock = AddGoalLocation("01_NYC_UNATCOISLAND", "North Dock", NORMAL_GOAL | START_LOCATION, vect(4205,-9811,-279), rot(0, 0, 0));

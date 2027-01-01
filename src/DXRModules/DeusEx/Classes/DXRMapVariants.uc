@@ -168,6 +168,7 @@ static function bool IsRevisionMaps(#var(PlayerPawn) player, optional Bool init)
 #ifdef revision
     local RevMenuChoice_Maps mapMenu;
     local Bool rc;
+    local int ver;
     local DXRando dxr;
 
     dxr = class'DXRando'.default.dxr;
@@ -178,12 +179,16 @@ static function bool IsRevisionMaps(#var(PlayerPawn) player, optional Bool init)
         mapMenu.LoadSetting();
 
         //Check to see if Revision is using Revision or Vanilla maps...
-        if (mapMenu.GetValue()==0){
+        ver = mapMenu.GetValue();
+        if (ver==0){
             //0 = Vanilla
             rc = False;
         } else {
+            //1 = original Revision maps
+            //2 = "Echelon" Revision maps
             rc = True;
         }
+        dxr.RevisionMapsVersion = ver; //Save the version of the maps being used for later reference
         CriticalDelete(mapMenu);
         //player.ClientMessage("RevisionMapsInit: "$rc);
     } else {
@@ -195,6 +200,25 @@ static function bool IsRevisionMaps(#var(PlayerPawn) player, optional Bool init)
     return class'DeusEx.VMDStaticFunctions'.Static.GetIntendedMapStyle(player)==1;
 #else
     return False;
+#endif
+}
+
+static function int RevisionMapVersion(#var(PlayerPawn) player)
+{
+#ifdef revision
+    local DXRando dxr;
+
+    dxr = class'DXRando'.default.dxr;
+
+    //This should have been initialized in the init version of IsRevisionMaps above
+    return dxr.RevisionMapsVersion;
+#elseif vmd2
+    if (class'DeusEx.VMDStaticFunctions'.Static.GetIntendedMapStyle(player)==1){
+        return 1;
+    }
+    return 0;
+#else
+    return 0;
 #endif
 }
 

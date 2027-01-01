@@ -1,5 +1,7 @@
 ## Major Changes
   - (GMDX v9) Randomizer will now use its own executable, GMDXv9Randomizer.exe, instead of the normal GMDX launch shortcut.  Make sure to use the new executable instead of the old one (or start fresh with a new GMDX install!)
+  - (Revision) Support for new "Echelon" maps in progress
+    - Goal randomization on Liberty Island (Mission 1)
 
 ## Minor Changes
 

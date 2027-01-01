@@ -28,6 +28,7 @@ var transient bool bIsOpeningURL;
 
 #ifdef revision
 var transient bool RevisionMaps;
+var transient int RevisionMapsVersion;
 #endif
 
 #ifdef vmd
