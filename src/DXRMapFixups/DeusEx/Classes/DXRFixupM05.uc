@@ -71,10 +71,12 @@ function PreFirstEntryMapFixes()
     local bool VanillaMaps;
     local bool RevisionMaps;
     local bool GMDXMaps;
+    local int RevMapsVersion;
 
     VanillaMaps = class'DXRMapVariants'.static.IsVanillaMaps(player());
     RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
     GMDXMaps = class'DXRMapVariants'.static.IsGMDXMaps(player());
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
 
     switch (dxr.localURL)
     {
@@ -412,7 +414,12 @@ function PreFirstEntryMapFixes()
             thug.Destroy();
         }
 
-        rg=Spawn(class'#var(prefix)RatGenerator',,, vectm(-6348,1261,-134));//Near SATCOM
+        if (VanillaMaps || RevMapsVersion < 2){ //Vanilla or original Revision maps
+            rg=Spawn(class'#var(prefix)RatGenerator',,, vectm(-6348,1261,-134));//Near SATCOM
+        } else { //Revision Echelon maps
+            //The above location ends up inside the little comms building in Echelon maps, put it back in the fenced-in area
+            rg=Spawn(class'#var(prefix)RatGenerator',,, vectm(-5580,1250,-134));//Near SATCOM
+        }
         rg.MaxCount=1;
 
         pg=Spawn(class'#var(prefix)PigeonGenerator',,, vectm(-4685,2875,-124));//Outside the front door

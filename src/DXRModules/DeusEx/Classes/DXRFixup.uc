@@ -268,6 +268,8 @@ function PostFirstEntry()
     NudgeItemsUnderOthers();
 
     FixGMDXGrenadiers();
+
+    TrimDebugBoxes();
 }
 
 function AnyEntry()
@@ -1434,6 +1436,20 @@ function FixGMDXGrenadiers()
     }
 
 #endif
+}
+
+//Cut down any debug boxes to the extents of the world
+//Key and Datacube rules do this naturally, but cover off everything else too
+function TrimDebugBoxes()
+{
+    local Vector min_ext,max_ext;
+    local DebugBox db;
+
+    FindActorExtents(min_ext,max_ext);
+
+    foreach AllActors(class'DebugBox',db){
+        db.TrimToExtent(min_ext,max_ext);
+    }
 }
 
 function FixAttachedParticleGenerators()

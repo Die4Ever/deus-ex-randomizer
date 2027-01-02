@@ -46,6 +46,12 @@ function SetZone(vector new_min_pos, vector new_max_pos)
     SetLocation(middle);
 }
 
+function TrimToExtent(vector min_ext, vector max_ext)
+{
+    min_pos = class'DXRActorsBase'.static.ApplyVectorExtents(min_pos,min_ext,max_ext);
+    max_pos = class'DXRActorsBase'.static.ApplyVectorExtents(max_pos,min_ext,max_ext);
+}
+
 function SetAttached(Actor attached)
 {
     if (attached==None) return;
