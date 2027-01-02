@@ -1012,13 +1012,20 @@ function SmugglerBotDoorOnceOnly(int missionNum)
 function FixUNATCOCarterCloset()
 {
     local bool RevisionMaps;
+    local int RevMapsVersion;
     local Vector max_pos,min_pos;
 
     RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
 
     if (RevisionMaps){
-        min_pos = vectm(801,-1630,500);
-        max_pos = vectm(1374,-961,-70);
+        if (RevMapsVersion<2){ //Original Revision maps
+            min_pos = vectm(801,-1630,500);
+            max_pos = vectm(1374,-961,-70);
+        } else { //Echelon maps
+            min_pos = vectm(1110,-1273,-70);
+            max_pos = vectm(385,-2294,350);
+        }
     } else {
         min_pos = vectm(818,-1454,510);
         max_pos = vectm(1390,-785,-65);
@@ -1031,42 +1038,123 @@ function FixUNATCOCarterCloset()
 function FixUNATCOJailCells(int missionNum)
 {
     local bool RevisionMaps;
-    local Vector max1,min1,max2,min2, intmin, intmax;
+    local int RevMapsVersion;
+    local Vector max1,min1,max2,min2, intmin, intmax, int2min, int2max;
+    local bool blockCell1, blockCell2, blockInt, blockInt2;
 
     RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
 
     if (RevisionMaps){
+        if (RevMapsVersion<2){ //Original Revision maps
+            //Cell 1 is the one that doesn't have the interrogation
+            min1 = vectm(-1541,-577,-100);
+            max1 = vectm(-2194,-830,180);
+
+            //Cell 2 in Revision also doesn't have the interrogation
+            min2 = vectm(-1541,-1089,-100);
+            max2 = vectm(-2194,-1342,180);
+
+            //Revision has an actual interrogation room
+            intmin = vectm(-2642,-761,-100);
+            intmax = vectm(-2405,-1070,180);
+
+            blockCell1=true;
+            blockCell2=true;
+            if (missionNum!=3){
+                blockInt=true;
+            }
+
+        } else { //Echelon maps
+            //Cell 1 is the one that doesn't have the interrogation
+            //open in mission 1, 4, 5
+            min1 = vectm(-1814,-813,140);
+            max1 = vectm(-1177,-1066,-80);
+
+            //Cell 2 in Revision also doesn't have the interrogation
+            //open in mission 3, 4, 5
+            min2 = vectm(-1814,-1325,140);
+            max2 = vectm(-1177,-1578,-80);
+
+            //Revision has an actual interrogation room
+            //accessible in mission 3, 4, 5
+            intmin = vectm(-740,-1510,130);
+            intmax = vectm(-1100,-1810,-70);
+
+            //Echelon maps have a second interrogation room
+            //accessible in mission 4, 5
+            int2min = vectm(-500,-1810,130);
+            int2max = vectm(-150,-1510,-70);
+
+            switch(missionNum){
+                case 1:
+                    blockCell1=false;
+                    blockCell2=true;
+                    blockInt=true;
+                    blockInt2=true;
+                    break;
+                case 3:
+                    blockCell1=true;
+                    blockCell2=false;
+                    blockInt=false;
+                    blockInt2=true;
+                    break;
+                case 4:
+                case 5:
+                    blockCell1=false;
+                    blockCell2=false;
+                    blockInt=false;
+                    break;
+            }
+
+        }
+
+    } else { //Vanilla maps
         //Cell 1 is the one that doesn't have the interrogation
-        min1 = vectm(-1541,-577,-100);
-        max1 = vectm(-2194,-830,180);
-
-        //Cell 2 in Revision also doesn't have the interrogation
-        min2 = vectm(-1541,-1089,-100);
-        max2 = vectm(-2194,-1342,180);
-
-        //Revision has an actual interrogation room
-        intmin = vectm(-2642,-761,-100);
-        intmax = vectm(-2405,-1070,180);
-
-    } else {
-        //Cell 1 is the one that doesn't have the interrogation
+        //Closed in all missions
         min1 = vectm(-2081,-737,-100);
         max1 = vectm(-2734,-990,180);
 
         //Cell 2 is the one that has the interrogation in mission 3
-        intmin = vectm(-2081,-1249,-100);
-        intmax = vectm(-2734,-1502,180);
+        //Closed in all missions except 3
+        min2 = vectm(-2081,-1249,-100);
+        max2 = vectm(-2734,-1502,180);
+
+        blockCell1=true;
+        if (missionNum!=3){
+            blockCell2=true;
+        }
     }
 
     //Don't shuffle anything inside, and don't spawn anything in there either
-    MassSetSecretGoalBoxAll(min1, max1, true);
-    if (RevisionMaps){
-        MassSetSecretGoalBoxAll(min2, max2, true);
-    }
-    if (missionNum!=3){
-        MassSetSecretGoalBoxAll(intmin, intmax, true);
+    if (blockCell1) MassSetSecretGoalBoxAll(min1, max1, true);
+    if (blockCell2) MassSetSecretGoalBoxAll(min2, max2, true);
+    if (blockInt)   MassSetSecretGoalBoxAll(intmin, intmax, true);
+    if (blockInt2)   MassSetSecretGoalBoxAll(int2min, int2max, true);
+}
+
+function BlockEchelonUNATCOAreas(int missionNum)
+{
+    local bool RevisionMaps;
+    local int RevMapsVersion;
+
+    RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(player());
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
+
+    if (!RevisionMaps || RevMapsVersion < 2) return;
+
+    if (missionNum!=5){
+        //Revision Echelon maps have a little garage area that is closed in every mission except 5
+        MassSetSecretGoalBoxAll(vectm(-118,-1337,240),vectm(374,-1838,-70), true);
+
+        //The area down to the Lab is locked off before mission 5
+        MassSetSecretGoalBoxAll(vectm(1289,1137,100),vectm(2455,2278,-130), true);
+
     }
 
+    //Display cases around shooting range
+    MassSetSecretGoalBoxAll(vectm(1388,-1730,-80),vectm(1444,-1842,-40), true);
+    MassSetSecretGoalBoxAll(vectm(3014,-1618,-80),vectm(2697,-1676,-40), true);
 }
 
 function FixAlexsEmail()
@@ -1121,7 +1209,9 @@ function FixRevisionDecorativeInventory()
     if (class'DXRMapVariants'.static.IsRevisionMaps(player())==False) return;
 
     foreach AllActors(class'Inventory',i){
-        if (i.CollisionRadius==0 && i.CollisionHeight==0){
+        //In the original Revision maps, these had 0/0 rad/height
+        //In the Echelon maps, they did 0.01/0.01 instead
+        if (i.CollisionRadius<=0.01 && i.CollisionHeight<=0.01){
             l("Making "$i$" grabbable by restoring it's original collision size");
             i.SetCollisionSize(i.default.CollisionRadius,i.default.CollisionHeight);
         }

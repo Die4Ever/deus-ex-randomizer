@@ -115,6 +115,7 @@ function PreFirstEntryMapFixes()
     local DXRSimpleTrigger st;
     local #var(prefix)LaserTrigger lt;
     local bool VanillaMaps, RevisionMaps, GMDXMaps;
+    local int RevMapsVersion;
     local #var(PlayerPawn) p;
     local int height,rad;
 
@@ -122,6 +123,7 @@ function PreFirstEntryMapFixes()
     VanillaMaps = class'DXRMapVariants'.static.IsVanillaMaps(p);
     RevisionMaps = class'DXRMapVariants'.static.IsRevisionMaps(p);
     GMDXMaps    = class'DXRMapVariants'.static.IsGMDXMaps(p);
+    RevMapsVersion = class'DXRMapVariants'.static.RevisionMapVersion(player());
 
     switch (dxr.localURL)
     {
@@ -668,6 +670,7 @@ function PreFirstEntryMapFixes()
         MakeTurretsNonHostile(); //Revision has hostile turrets near jail
         SpeedUpUNATCOFurnaceVent();
         FixUNATCOJailCells(dxr.dxinfo.missionNumber);
+        BlockEchelonUNATCOAreas(dxr.dxinfo.missionNumber);
 
         if(class'MenuChoice_BalanceMaps'.static.AllEnabled()) {
             k = Spawn(class'#var(prefix)NanoKey',,, vectm(965,900,-28));
@@ -712,36 +715,60 @@ function PreFirstEntryMapFixes()
         SetAllLampsState(true, false, true); // alex isn't in his office
 
         //Spawn some placeholders for new item locations
-        Spawn(class'PlaceholderItem',,, vectm(363.284149, 344.847, 50.32)); //Womens bathroom counter
-        Spawn(class'PlaceholderItem',,, vectm(211.227, 348.46, 50.32)); //Mens bathroom counter
-        Spawn(class'PlaceholderItem',,, vectm(982.255,1096.76,-7)); //Jaime's desk
-        Spawn(class'PlaceholderItem',,, vectm(-307.8,-1122,-7)); //Anna's Desk
-        Spawn(class'PlaceholderItem',,, vectm(-138.5,-790.1,-1.65)); //Anna's bookshelf
-        if (VanillaMaps){
-            Spawn(class'PlaceholderItem',,, vectm(-27,1651.5,291)); //Breakroom table
-            Spawn(class'PlaceholderItem',,, vectm(602,1215.7,295)); //Kitchen Counter
+        if (VanillaMaps || RevMapsVersion < 2) { //Original maps or first version of Revision Maps
+            Spawn(class'PlaceholderItem',,, vectm(363.284149, 344.847, 50.32)); //Womens bathroom counter
+            Spawn(class'PlaceholderItem',,, vectm(211.227, 348.46, 50.32)); //Mens bathroom counter
+            Spawn(class'PlaceholderItem',,, vectm(982.255,1096.76,-7)); //Jaime's desk
+            Spawn(class'PlaceholderItem',,, vectm(-307.8,-1122,-7)); //Anna's Desk
+            Spawn(class'PlaceholderItem',,, vectm(-138.5,-790.1,-1.65)); //Anna's bookshelf
+            if (VanillaMaps){
+                Spawn(class'PlaceholderItem',,, vectm(-27,1651.5,291)); //Breakroom table
+                Spawn(class'PlaceholderItem',,, vectm(602,1215.7,295)); //Kitchen Counter
 
-            Spawn(class'PlaceholderItem',,, vectm(2033.8,1979.9,-85)); //Near MJ12 Door
-            Spawn(class'PlaceholderItem',,, vectm(2148,2249,-85)); //Near MJ12 Door
-            Spawn(class'PlaceholderItem',,, vectm(2433,1384,-85)); //Near MJ12 Door
-            Spawn(class'PlaceholderContainer',,, vectm(2384,1669,-95)); //MJ12 Door
+                Spawn(class'PlaceholderItem',,, vectm(2033.8,1979.9,-85)); //Near MJ12 Door
+                Spawn(class'PlaceholderItem',,, vectm(2148,2249,-85)); //Near MJ12 Door
+                Spawn(class'PlaceholderItem',,, vectm(2433,1384,-85)); //Near MJ12 Door
+                Spawn(class'PlaceholderContainer',,, vectm(2384,1669,-95)); //MJ12 Door
+            } else {
+                //Revision Kitchen/Breakroom is in a different location
+                Spawn(class'PlaceholderItem',,, vectm(295,1385,485)); //Breakroom table
+                Spawn(class'PlaceholderItem',,, vectm(765,1500,440)); //Kitchen Counter
 
-        } else {
+                //Level 4/MJ12 Lab area is blocked off in Revision, these are alternate locations for those placeholders
+                Spawn(class'PlaceholderItem',,, vectm(110,-1050,-20)); //Desk at entrance to jail area
+                Spawn(class'PlaceholderItem',,, vectm(1280,-180,-55)); //Next to couch/plant outside medical
+                Spawn(class'PlaceholderItem',,, vectm(1335,300,-35)); //Under desk near medical beds
+                Spawn(class'PlaceholderContainer',,, vectm(1490,975,-20)); //Near blocked door down to level 4
+
+            }
+            Spawn(class'PlaceholderItem',,, vectm(-672.8,1261,473)); //Upper Left Office desk
+            Spawn(class'PlaceholderItem',,, vectm(-433.128601,736.819763,314.310211)); //Weird electrical thing in closet
+            Spawn(class'PlaceholderContainer',,, vectm(-1187,-1154,-31)); //Behind Jail Desk
+            Spawn(class'PlaceholderContainer',,, vectm(-383.6,1376,273)); //JC's Office
+
+        } else { //Echelon Maps, so different from the previous maps that everything needs a new spot
+
+            Spawn(class'PlaceholderItem',,, vectm(400,432,52)); //Womens bathroom counter
+            Spawn(class'PlaceholderItem',,, vectm(234,418,52)); //Mens bathroom counter
+            Spawn(class'PlaceholderItem',,, vectm(936,1003,-6)); //Jaime's desk
+            Spawn(class'PlaceholderItem',,, vectm(-1132,1000,298)); //Anna's Desk
+            Spawn(class'PlaceholderItem',,, vectm(-1026,-10,298)); //Gunther's Desk
+
             //Revision Kitchen/Breakroom is in a different location
-            Spawn(class'PlaceholderItem',,, vectm(295,1385,485)); //Breakroom table
-            Spawn(class'PlaceholderItem',,, vectm(765,1500,440)); //Kitchen Counter
+            Spawn(class'PlaceholderItem',,, vectm(700,1820,300)); //Breakroom table
+            Spawn(class'PlaceholderItem',,, vectm(891,1384,317)); //Kitchen Counter
 
             //Level 4/MJ12 Lab area is blocked off in Revision, these are alternate locations for those placeholders
-            Spawn(class'PlaceholderItem',,, vectm(110,-1050,-20)); //Desk at entrance to jail area
-            Spawn(class'PlaceholderItem',,, vectm(1280,-180,-55)); //Next to couch/plant outside medical
-            Spawn(class'PlaceholderItem',,, vectm(1335,300,-35)); //Under desk near medical beds
-            Spawn(class'PlaceholderContainer',,, vectm(1490,975,-20)); //Near blocked door down to level 4
+            Spawn(class'PlaceholderItem',,, vectm(-691,-1102,0)); //Desk at entrance to jail area
+            Spawn(class'PlaceholderItem',,, vectm(1230,-211,-50)); //Next to couch/plant outside medical
+            Spawn(class'PlaceholderItem',,, vectm(1350,425,-50)); //Under desk near medical beds
+            Spawn(class'PlaceholderContainer',,, vectm(1562,944,-30)); //Near blocked door down to level 4
 
+            Spawn(class'PlaceholderItem',,, vectm(-1304,956,456)); //Upper Left Office table between chairs
+            Spawn(class'PlaceholderItem',,, vectm(-505,645,316)); //Weird electrical thing in closet
+            Spawn(class'PlaceholderContainer',,, vectm(-852,-995,-30)); //Behind Jail Desk
+            Spawn(class'PlaceholderContainer',,, vectm(-583,1096,275)); //JC's Office
         }
-        Spawn(class'PlaceholderItem',,, vectm(-672.8,1261,473)); //Upper Left Office desk
-        Spawn(class'PlaceholderItem',,, vectm(-433.128601,736.819763,314.310211)); //Weird electrical thing in closet
-        Spawn(class'PlaceholderContainer',,, vectm(-1187,-1154,-31)); //Behind Jail Desk
-        Spawn(class'PlaceholderContainer',,, vectm(-383.6,1376,273)); //JC's Office
 
         break;
     //#endregion

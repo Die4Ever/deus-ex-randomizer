@@ -260,6 +260,7 @@ function RandomAnnaMannequin()
 
     //Anna only has this mannequin in Revision maps
     if (!class'DXRMapVariants'.static.IsRevisionMaps(player())) return;
+    if (class'DXRMapVariants'.static.RevisionMapVersion(player())!=1) return; //Only the original Revision maps have the mannequin
 
     SetGlobalSeed("RandomAnnaMannequin");
 
